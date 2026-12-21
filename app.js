@@ -848,3 +848,101 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+// === المسار التفاعلي للمستوى A1 (5 خطوات مرتبة) ===
+const A1_ROADMAP = [
+  {
+    step: "الخطوة 1",
+    title: "الأساسيات والنطق",
+    desc: "ابدأ بتعلم الحروف الإنجليزية الـ 26 وقواعد نطق الحروف المركبة والصامتة.",
+    actions: [
+      { label: "🔤 الحروف ونطقها", tab: "alphabet", primary: true },
+      { label: "📌 قواعد النطق (C, G...)", tab: "alphabet", primary: false }
+    ]
+  },
+  {
+    step: "الخطوة 2",
+    title: "بناء الكلمات",
+    desc: "احفظ كلمات الوحدة الأساسية وكلمات المحادثة اليومية، وأضفها إلى جدول كلماتك.",
+    actions: [
+      { label: "📖 القاموس المرئي", tab: "vocab", primary: true },
+      { label: "💬 كلمات المحادثة", tab: "convwords", primary: false },
+      { label: "📓 جدول كلماتي", tab: "wordbank", primary: false }
+    ]
+  },
+  {
+    step: "الخطوة 3",
+    title: "الفهم والقواعد",
+    desc: "تعلّم أساسيات القواعد المشروحة بالتفصيل مع أهم الأفعال والكلمات الشاذة.",
+    actions: [
+      { label: "📘 القواعد", tab: "grammar", primary: true },
+      { label: "⚡ الأفعال", tab: "verbs", primary: false },
+      { label: "🔀 الكلمات الشاذة", tab: "irregular", primary: false }
+    ]
+  },
+  {
+    step: "الخطوة 4",
+    title: "التدريب الصوتي",
+    desc: "استمع إلى المحادثات اليومية وتدرّب على نطق العبارات بصوتك عبر الميكروفون.",
+    actions: [
+      { label: "🎧 مختبر الاستماع", tab: "listening", primary: true },
+      { label: "🎤 مختبر النطق", tab: "speaking", primary: false }
+    ]
+  },
+  {
+    step: "الخطوة 5",
+    title: "المراجعة والاختبار",
+    desc: "ثبّت ما تعلمته ببطاقات المراجعة السريعة ثم اختبر نفسك لتحصل على درجتك.",
+    actions: [
+      { label: "🃏 بطاقات المراجعة", tab: "flashcards", primary: true },
+      { label: "📝 اختبار الوحدة", tab: "quiz", primary: false }
+    ]
+  }
+];
+
+function openLevelRoadmap(code) {
+  if (code !== "A1") return;
+  $("#levels-grid")?.classList.add("hidden");
+  const view = $("#level-roadmap-view");
+  if (!view) return;
+  view.classList.remove("hidden");
+  const stepsEl = $("#roadmap-steps");
+  if (stepsEl) {
+    stepsEl.innerHTML = A1_ROADMAP.map((s) => `
+      <article class="card">
+        <span class="badge">${s.step}</span>
+        <h4 style="font-size:20px;margin:8px 0 6px;color:var(--navy);">${s.title}</h4>
+        <p style="font-size:15px;color:var(--muted);margin-bottom:14px;line-height:1.7;">${s.desc}</p>
+        <div class="btn-row" style="justify-content:flex-start;">
+          ${s.actions.map((a) => `
+            <button class="btn ${a.primary ? "btn-primary" : "btn-outline"}" style="font-size:14px;padding:7px 14px;" onclick="switchTab('${a.tab}')">${a.label}</button>
+          `).join("")}
+        </div>
+      </article>`).join("");
+  }
+}
+
+function closeLevelRoadmap() {
+  $("#level-roadmap-view")?.classList.add("hidden");
+  $("#levels-grid")?.classList.remove("hidden");
+}
+
+// تحديث renderLevels ليفتح المسار التفاعلي عند الضغط على A1
+renderLevels = function () {
+  const el = $("#levels-grid");
+  if (!el) return;
+  el.innerHTML = LEVELS.map((lv) => `
+    <article class="card level-card">
+      <span class="level-status ${lv.active ? "status-active" : "status-soon"}">${lv.active ? "✅ متاح الآن" : "🔒 قريباً"}</span>
+      <div class="level-code">${lv.code}</div>
+      <h4>${lv.name}</h4>
+      <p style="font-size:15px;color:var(--muted);margin:8px 0 12px;">${lv.desc}</p>
+      ${lv.active
+        ? `<button class="btn btn-primary" onclick="openLevelRoadmap('${lv.code}')">ابدأ المستوى ${lv.code}</button>`
+        : `<button class="btn btn-outline" disabled style="opacity:.6;cursor:not-allowed;">قيد التجهيز</button>`}
+    </article>`).join("");
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderLevels();
+});

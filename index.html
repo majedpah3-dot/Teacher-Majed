@@ -18,12 +18,12 @@
 
     <div class="controls">
       <select id="theme-select" class="theme-select" aria-label="اختيار تصميم الموقع">
-        <optgroup label="تصاميم نسائية (2026)">
+        <optgroup label="تصاميم 1s">
           <option value="blush-peach" selected>🌸 وردي خوخي وكريمي (الأساسي)</option>
           <option value="soft-lavender">💜 لافندر ناعم وزجاجي</option>
           <option value="sage-rose">🌿 أخضر مريمي ووردي باهت</option>
         </optgroup>
-        <optgroup label="تصاميم رجالية (2026)">
+        <optgroup label="تصاميم 2">
           <option value="navy-slate">🔷 كحلي رسمي ورمادي بارد</option>
           <option value="olive-forest">🌲 أخضر زيتي وفحمي هادئ</option>
           <option value="warm-sand">🏜️ رملي دافئ ونحاسي</option>
@@ -84,6 +84,17 @@
         <p>المنهج متدرج وفق الإطار الأوروبي المشترك (CEFR) من الصفر حتى الإتقان التام.</p>
       </div>
       <div id="levels-grid" class="grid"></div>
+      <div id="level-roadmap-view" class="hidden" style="margin-top:16px;">
+        <div class="card" style="margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <span class="badge">المستوى A1 • خطة التعلم</span>
+            <h3 style="margin-top:6px;">مسار المستوى A1 التفاعلي (5 خطوات)</h3>
+            <p style="font-size:15px;color:var(--muted);">اتبع الخطوات بالترتيب أو اختر أي قسم تريده مباشرةً.</p>
+          </div>
+          <button class="btn btn-outline" onclick="closeLevelRoadmap()">← العودة لكل المستويات</button>
+        </div>
+        <div id="roadmap-steps" class="grid"></div>
+      </div>
     </section>
 
     <!-- 2. الحروف ونطقها -->
@@ -315,6 +326,7 @@
   <script src="app.js"></script>
 </body>
 </html>
+
 
 
 
