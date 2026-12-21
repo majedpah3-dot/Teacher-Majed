@@ -1,9 +1,18 @@
 ﻿let unitData = null;
 let currentDialect = localStorage.getItem("tm_dialect") || "en-US";
+let currentTheme = localStorage.getItem("tm_theme") || "blush-peach";
 let currentSpeed = 1;
 let speakingIndex = 0;
 
 const $ = (s) => document.querySelector(s);
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("tm_theme", theme);
+  const sel = $("#theme-select");
+  if (sel) sel.value = theme;
+}
 
 function speakText(text) {
   if (!("speechSynthesis" in window)) {
@@ -109,6 +118,9 @@ function setDialectUI() {
 }
 
 async function init() {
+  applyTheme(currentTheme);
+  $("#theme-select").addEventListener("change", (e) => applyTheme(e.target.value));
+
   const resp = await fetch("data/en/a1-u1.json");
   unitData = await resp.json();
   setDialectUI();

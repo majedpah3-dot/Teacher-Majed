@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="blush-peach">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,11 +15,26 @@
         <p>منصة المعلم ماجد لتعليم اللغات بالصوت والصورة</p>
       </div>
     </div>
+
     <div class="controls">
+      <select id="theme-select" class="theme-select" aria-label="اختيار تصميم الموقع">
+        <optgroup label="تصاميم نسائية (2026)">
+          <option value="blush-peach" selected>🌸 وردي خوخي وكريمي (الأساسي)</option>
+          <option value="soft-lavender">💜 لافندر ناعم وزجاجي</option>
+          <option value="sage-rose">🌿 أخضر مريمي ووردي باهت</option>
+        </optgroup>
+        <optgroup label="تصاميم رجالية (2026)">
+          <option value="navy-slate">🔷 كحلي رسمي ورمادي بارد</option>
+          <option value="olive-forest">🌲 أخضر زيتي وفحمي هادئ</option>
+          <option value="warm-sand">🏜️ رملي دافئ ونحاسي</option>
+        </optgroup>
+      </select>
+
       <div class="dialect-switch" role="group" aria-label="اختيار اللهجة">
         <button id="btn-us" class="dialect-btn active" data-dialect="en-US">🇺🇸 US</button>
         <button id="btn-gb" class="dialect-btn" data-dialect="en-GB">🇬🇧 UK</button>
       </div>
+
       <select id="speed-select" aria-label="سرعة الصوت">
         <option value="0.75">0.75x بطيء</option>
         <option value="1" selected>1x عادي</option>
