@@ -235,7 +235,17 @@ async function init() {
   renderGrammar();
   renderVerbs();
 
-  const resp = await fetch("data/en/a1-u1.json");
+  const [resp, gResp, vResp] = await Promise.all([
+    fetch("data/en/a1-u1.json"),
+    fetch("data/en/grammar.json"),
+    fetch("data/en/verbs.json")
+  ]);
+  const grammarList = await gResp.json();
+  const verbsList = await vResp.json();
+  GRAMMAR.splice(0, GRAMMAR.length, ...grammarList);
+  VERBS.splice(0, VERBS.length, ...verbsList);
+  renderGrammar();
+  renderVerbs();
   unitData = await resp.json();
   setDialectUI();
   renderVocab();
@@ -277,3 +287,4 @@ async function init() {
 }
 
 init();
+

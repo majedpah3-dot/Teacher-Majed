@@ -1,0 +1,18 @@
+﻿[
+  { "title": "ضمائر الفاعل (Subject Pronouns)", "level": "A1", "desc": "تُستخدم قبل الفعل لتحديد من يقوم بالفعل.", "rule": "I (أنا) • You (أنت) • He (هو) • She (هي) • It (لغير العاقل) • We (نحن) • They (هم)", "ex": "She is a student." },
+  { "title": "ضمائر المفعول به والملكية", "level": "A1", "desc": "للمفعول به أو نسبة الشيء لصاحبه.", "rule": "me/my | you/your | him/his | her/her | it/its | us/our | them/their", "ex": "This is my book. Give it to me." },
+  { "title": "فعل الكينونة (Verb to Be)", "level": "A1", "desc": "يُستخدم لوصف الحالة أو الاسم أو المكان.", "rule": "I am | He/She/It is | You/We/They are | الماضي: was / were", "ex": "I am happy today." },
+  { "title": "أدوات التعريف والنكرة (a / an / the)", "level": "A1", "desc": "a قبل الحرف الساكن، an قبل العلة، the للمحدد.", "rule": "a book | an apple | the sun", "ex": "I ate an apple and read the book." },
+  { "title": "الجمع (Plural Nouns)", "level": "A1", "desc": "لتحويل الاسم المفرد إلى جمع.", "rule": "نضيف s أو es • جمع شاذ: man→men, child→children, foot→feet", "ex": "One child, two children." },
+  { "title": "المضارع البسيط (Present Simple)", "level": "A1", "desc": "للتحدث عن العادات والحقائق اليومية.", "rule": "مع He/She/It نضيف (s) للفعل.", "ex": "He drinks coffee every morning." },
+  { "title": "المضارع المستمر (Present Continuous)", "level": "A1", "desc": "لحدث يقع الآن في لحظة الكلام.", "rule": "am / is / are + Verb-ing", "ex": "She is studying English right now." },
+  { "title": "الماضي البسيط (Past Simple)", "level": "A2", "desc": "لحدث انتهى في الماضي.", "rule": "أفعال منتظمة (+ed) • شاذة (التصريف الثاني)", "ex": "I visited London last year." },
+  { "title": "الماضي المستمر (Past Continuous)", "level": "A2", "desc": "لحدث كان مستمراً في وقت محدد بالماضي.", "rule": "was / were + Verb-ing", "ex": "They were watching TV at 8 PM." },
+  { "title": "المستقبل (will / going to)", "level": "A2", "desc": "will للقرار السريع والوعد، going to للخطة المسبقة.", "rule": "Subject + will / (am/is/are going to) + Verb", "ex": "I am going to travel next week." },
+  { "title": "المضارع التام (Present Perfect)", "level": "B1", "desc": "لحدث بدأ بالماضي وله أثر أو علاقة بالحاضر.", "rule": "have / has + P.P. (التصريف الثالث)", "ex": "I have finished my homework." },
+  { "title": "حروف الجر (in / on / at)", "level": "A1", "desc": "تُستخدم للوقت والمكان.", "rule": "at (الساعة) • on (الأيام والأسطح) • in (الشهور والسنوات والداخل)", "ex": "See you at 8 o'clock on Monday." },
+  { "title": "المقارنة والتفضيل (Comparatives)", "level": "A2", "desc": "للمقارنة بين شيئين أو أكثر.", "rule": "أقصر: taller than / the tallest • أطول: more expensive than / the most", "ex": "This car is faster than that one." },
+  { "title": "الأفعال الناقصة (Modal Verbs)", "level": "B1", "desc": "للتعبير عن القدرة، الإذن، النصيحة، أو الإلزام.", "rule": "can / could / must / should / may / might + Verb", "ex": "You should practice every day." },
+  { "title": "الجمل الشرطية (Conditionals)", "level": "B1", "desc": "لربط السبب بالنتيجة.", "rule": "Type 1: If + Present, will + Verb", "ex": "If you study hard, you will succeed." },
+  { title: "المبني للمجهول (Passive Voice)", "level": "B2", "desc": "عندما يكون التركيز على الحدث لا الفاعل.", "rule": "be + P.P. (التصريف الثالث)", "ex": "English is spoken all over the world." }
+]
