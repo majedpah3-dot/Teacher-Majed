@@ -5,6 +5,7 @@ let currentSpeed = 1;
 let speakingIndex = 0;
 let availableVoices = [];
 let convWords = [];
+let dialogueIndex = 0;
 
 const $ = (s) => document.querySelector(s);
 
@@ -29,18 +30,67 @@ const ALPHABET = [
   ["Y y", "واي", "Yes", "👍"], ["Z z", "زي / زِد", "Zebra", "🦓"]
 ];
 
-let GRAMMAR = [
-  { title: "ضمائر الفاعل (Subject Pronouns)", desc: "تُستخدم قبل الفعل لتحديد من يقوم بالفعل.", rule: "I • You • He • She • It • We • They", ex: "She is a student." },
-  { title: "فعل الكينونة (Verb to Be)", desc: "يُستخدم لوصف الحالة أو الاسم أو المكان.", rule: "I am | He/She/It is | You/We/They are", ex: "I am happy today." }
+let GRAMMAR = [];
+let VERBS = [];
+
+const LISTENING_LABS = [
+  {
+    title: "1. تحية الصباح (Morning Greeting)",
+    dialogue: [
+      { speaker: "Sarah", text: "Good morning! How are you today?" },
+      { speaker: "Nora", text: "Good morning! I am very well, thank you. Coffee or water?" },
+      { speaker: "Sarah", text: "Water, please. I already had coffee at home." },
+      { speaker: "Nora", text: "Great! Here is your water. Have a nice day!" }
+    ],
+    questions: [
+      { q: "ماذا طلبت سارة من نورا؟", options: ["Coffee (قهوة)", "Water (ماء)"], answer: 1 },
+      { q: "أين شربت سارة القهوة؟", options: ["في المنزل (at home)", "في العمل (at work)"], answer: 0 }
+    ]
+  },
+  {
+    title: "2. في المقهى (At the Café)",
+    dialogue: [
+      { speaker: "Barista", text: "Hello! Welcome to our café. What would you like to order?" },
+      { speaker: "Guest", text: "Hello! I would like a cup of green tea and a cheese sandwich, please." },
+      { speaker: "Barista", text: "Sure! Anything else?" },
+      { speaker: "Guest", text: "No, thank you. How much is the bill?" },
+      { speaker: "Barista", text: "That will be eight dollars, please." }
+    ],
+    questions: [
+      { q: "ماذا طلب الزبون مع الشاي الأخضر؟", options: ["ساندوتش جبن", "كيكة شوكولاتة"], answer: 0 },
+      { q: "كم قيمة الفاتورة؟", options: ["5 دولارات", "8 دولارات"], answer: 1 }
+    ]
+  },
+  {
+    title: "3. في المطار (At the Airport)",
+    dialogue: [
+      { speaker: "Officer", text: "Good afternoon. May I see your passport and ticket, please?" },
+      { speaker: "Traveler", text: "Yes, of course. Here they are." },
+      { speaker: "Officer", text: "Thank you. Where are you flying today?" },
+      { speaker: "Traveler", text: "I am flying to London for a business meeting." },
+      { speaker: "Officer", text: "Great! Your gate is number twelve. Have a safe flight!" }
+    ],
+    questions: [
+      { q: "إلى أين يسافر المسافر؟", options: ["لندن (London)", "باريس (Paris)"], answer: 0 },
+      { q: "ما رقم البوابة؟", options: ["12 (twelve)", "20 (twenty)"], answer: 0 }
+    ]
+  },
+  {
+    title: "4. في العمل (At the Office)",
+    dialogue: [
+      { speaker: "Manager", text: "Hi Majed, are you ready for the team meeting?" },
+      { speaker: "Majed", text: "Yes, I am ready. I prepared the report and sent it by email." },
+      { speaker: "Manager", text: "Excellent work! The meeting starts at ten o'clock." },
+      { speaker: "Majed", text: "Thank you. I will be there early." }
+    ],
+    questions: [
+      { q: "كيف أرسل ماجد التقرير؟", options: ["عبر البريد الإلكتروني (email)", "ورقياً"], answer: 0 },
+      { q: "متى يبدأ الاجتماع؟", options: ["الساعة 9", "الساعة 10"], answer: 1 }
+    ]
+  }
 ];
 
-let VERBS = [
-  ["be", "was / were", "been", "يكون"],
-  ["go", "went", "gone", "يذهب"],
-  ["have", "had", "had", "يملك"]
-];
-
-// === تحميل الأصوات بشكل موثوق لدعم US و UK ===
+// === تحميل الأصوات الأنثوية بدقة ===
 function loadVoices() {
   if ("speechSynthesis" in window) {
     availableVoices = window.speechSynthesis.getVoices() || [];
@@ -51,24 +101,23 @@ if ("speechSynthesis" in window) {
   window.speechSynthesis.onvoiceschanged = loadVoices;
 }
 
-function getBestVoice(dialect) {
+function getBestFemaleVoice(dialect) {
   if (!availableVoices.length) loadVoices();
   const target = dialect.toLowerCase().replace("_", "-");
-  // 1. مطابقة تامة (en-GB أو en-US)
-  let v = availableVoices.find((voice) => voice.lang.toLowerCase().replace("_", "-") === target);
+  const femaleRegex = /female|aria|jenny|zira|samantha|victoria|karen|moira|tessa|libby|sonia|hazel|kate|serena|martha|natasha|ava|emma|olivia|google uk english female|google us english/i;
+
+  const langVoices = availableVoices.filter((v) => v.lang.toLowerCase().replace("_", "-") === target || v.lang.toLowerCase().replace("_", "-").startsWith(target));
+  // 1. صوت أنثوي مطابق تماماً للهجة
+  let v = langVoices.find((voice) => femaleRegex.test(voice.name));
   if (v) return v;
-  // 2. مطابقة بالبداية
-  v = availableVoices.find((voice) => voice.lang.toLowerCase().replace("_", "-").startsWith(target));
+  // 2. أي صوت أنثوي إنجليزي
+  const enVoices = availableVoices.filter((voice) => voice.lang.toLowerCase().startsWith("en"));
+  v = enVoices.find((voice) => femaleRegex.test(voice.name));
   if (v) return v;
-  // 3. مطابقة بالاسم (British / UK أو American / US)
-  if (target === "en-gb") {
-    v = availableVoices.find((voice) => /british|uk|england|hazel|george|libby|sonia/i.test(voice.name));
-  } else {
-    v = availableVoices.find((voice) => /american|us|united states|david|zira|mark|aria/i.test(voice.name));
-  }
-  if (v) return v;
+  // 3. أي صوت مطابق للهجة
+  if (langVoices.length) return langVoices[0];
   // 4. أي صوت إنجليزي متاح
-  return availableVoices.find((voice) => voice.lang.toLowerCase().startsWith("en")) || null;
+  return enVoices[0] || null;
 }
 
 function speakText(text) {
@@ -80,7 +129,8 @@ function speakText(text) {
   const u = new SpeechSynthesisUtterance(text);
   u.lang = currentDialect;
   u.rate = currentSpeed;
-  const match = getBestVoice(currentDialect);
+  u.pitch = 1.08; // نبرة أنثوية ناعمة وواضحة
+  const match = getBestFemaleVoice(currentDialect);
   if (match) {
     u.voice = match;
     u.lang = match.lang;
@@ -88,7 +138,18 @@ function speakText(text) {
   window.speechSynthesis.speak(u);
 }
 
-// === الثيم ===
+// دوال الشرح الصوتي للأفعال والكلمات الشاذة
+function speakVerbExplain(base, past, pp) {
+  const cleanPast = String(past).replace(" / ", " or ");
+  speakText(`The base verb is ${base}. The past tense is ${cleanPast}. And the past participle is ${pp}.`);
+}
+function speakPluralExplain(single, plural) {
+  speakText(`One ${single}. Two or more ${plural}.`);
+}
+function speakCompExplain(adj, comp, sup) {
+  speakText(`The adjective is ${adj}. Comparative is ${comp}. And superlative is ${sup}.`);
+}
+
 function applyTheme(theme) {
   currentTheme = theme;
   document.documentElement.setAttribute("data-theme", theme);
@@ -97,39 +158,28 @@ function applyTheme(theme) {
   if (sel) sel.value = theme;
 }
 
-// === التبديل بين الأيقونات / التبويبات ===
 function switchTab(tabName) {
-  document.querySelectorAll(".tab").forEach((el) => {
-    el.classList.toggle("active", el.dataset.tab === tabName);
-  });
-  document.querySelectorAll(".tab-panel").forEach((panel) => {
-    panel.classList.toggle("active", panel.id === "tab-" + tabName);
-  });
+  document.querySelectorAll(".tab").forEach((el) => el.classList.toggle("active", el.dataset.tab === tabName));
+  document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.toggle("active", panel.id === "tab-" + tabName));
 }
 
 function setDialectUI() {
-  document.querySelectorAll(".dialect-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.dialect === currentDialect);
-  });
+  document.querySelectorAll(".dialect-btn").forEach((b) => b.classList.toggle("active", b.dataset.dialect === currentDialect));
 }
 
-// === العرض ===
 function renderLevels() {
   const el = $("#levels-grid");
   if (!el) return;
   el.innerHTML = LEVELS.map((lv) => `
     <article class="card level-card">
-      <span class="level-status ${lv.active ? "status-active" : "status-soon"}">
-        ${lv.active ? "✅ متاح الآن" : "🔒 قريباً"}
-      </span>
+      <span class="level-status ${lv.active ? "status-active" : "status-soon"}">${lv.active ? " متاح الآن" : " قريباً"}</span>
       <div class="level-code">${lv.code}</div>
       <h4>${lv.name}</h4>
       <p style="font-size:15px;color:var(--muted);margin:8px 0 12px;">${lv.desc}</p>
       ${lv.active
         ? `<button class="btn btn-primary" onclick="switchTab('vocab')">ابدأ المستوى ${lv.code}</button>`
         : `<button class="btn btn-outline" disabled style="opacity:.6;cursor:not-allowed;">قيد التجهيز</button>`}
-    </article>
-  `).join("");
+    </article>`).join("");
 }
 
 function renderAlphabet() {
@@ -141,8 +191,7 @@ function renderAlphabet() {
       <div class="letter-ar">${ar}</div>
       <div class="letter-ex" dir="ltr">${emoji} ${ex}</div>
       <button class="btn btn-primary" style="padding:6px 12px;font-size:14px;" onclick="speakText('${ch.split(" ")[0]}. ${ex}')">🔊 استمع</button>
-    </article>
-  `).join("");
+    </article>`).join("");
 }
 
 function renderGrammar() {
@@ -150,15 +199,17 @@ function renderGrammar() {
   if (!el) return;
   el.innerHTML = GRAMMAR.map((g) => `
     <article class="card">
-      <div class="grammar-title">${g.title}</div>
-      <p style="font-size:15px;color:var(--muted);">${g.desc}</p>
+      <div class="grammar-title">${g.title} ${g.level ? `<span class="badge" style="font-size:12px;">${g.level}</span>` : ""}</div>
+      <p style="font-size:15px;color:var(--navy);line-height:1.8;margin-bottom:8px;">${g.desc}</p>
       <div class="grammar-rule" dir="ltr">${g.rule}</div>
-      <div class="vocab-example" dir="ltr">مثال: <strong>${g.ex}</strong></div>
+      <div class="vocab-example" dir="ltr">
+        <strong>${g.ex}</strong>
+        ${g.exAr ? `<div style="color:var(--muted);font-size:14px;margin-top:4px;" dir="rtl">${g.exAr}</div>` : ""}
+      </div>
       <div class="btn-row">
         <button class="btn btn-primary" onclick="speakText('${String(g.ex).replace(/'/g, "\\'")}')">🔊 استمع للمثال</button>
       </div>
-    </article>
-  `).join("");
+    </article>`).join("");
 }
 
 function renderVerbs() {
@@ -170,9 +221,8 @@ function renderVerbs() {
       <td dir="ltr">${past}</td>
       <td dir="ltr">${pp}</td>
       <td>${ar}</td>
-      <td><button class="btn btn-outline" style="padding:5px 12px;font-size:14px;" onclick="speakText('${base}, ${String(past).replace(" / ", " or ")}, ${pp}')">🔊</button></td>
-    </tr>
-  `).join("");
+      <td><button class="btn btn-outline" style="padding:5px 12px;font-size:14px;" onclick="speakVerbExplain('${base}', '${past}', '${pp}')">🔊 شرح ونطق</button></td>
+    </tr>`).join("");
 }
 
 function renderVocab() {
@@ -190,30 +240,45 @@ function renderVocab() {
         <button class="btn btn-primary" onclick="speakText('${item.word.replace(/'/g, "\\'")}')">🔊 استمع</button>
         <button class="btn btn-outline" onclick="speakText('${item.example.replace(/'/g, "\\'")}')">مثال مسموع</button>
       </div>
-    </article>
-  `).join("");
+    </article>`).join("");
 }
 
 function renderListening() {
-  if (!unitData) return;
-  const l = unitData.listening;
-  $("#transcript").innerHTML = l.dialogue.map((line) => `<p><strong>${line.speaker}:</strong> ${line.text}</p>`).join("");
-  $("#quiz-container").innerHTML = l.questions.map((q, qi) => `
+  const lab = LISTENING_LABS[dialogueIndex];
+  const card = document.querySelector("#tab-listening .lab-card");
+  if (!card) return;
+  const h3 = card.querySelector("h3");
+  if (h3) h3.textContent = `🎧 ${lab.title} (${dialogueIndex + 1} من ${LISTENING_LABS.length})`;
+
+  let nav = document.querySelector("#dialogue-nav");
+  if (!nav) {
+    nav = document.createElement("div");
+    nav.id = "dialogue-nav";
+    nav.className = "btn-row";
+    nav.style.marginBottom = "12px";
+    nav.innerHTML = LISTENING_LABS.map((l, i) => `<button class="btn btn-outline" style="font-size:14px;padding:6px 12px;" onclick="selectDialogue(${i})">محادثة ${i + 1}</button>`).join("");
+    h3.insertAdjacentElement("afterend", nav);
+  }
+
+  $("#transcript").innerHTML = lab.dialogue.map((line) => `<p><strong>${line.speaker}:</strong> ${line.text}</p>`).join("");
+  $("#quiz-container").innerHTML = lab.questions.map((q, qi) => `
     <div class="quiz-item">
       <p><strong>${qi + 1}. ${q.q}</strong></p>
       ${q.options.map((opt, oi) => `<button class="quiz-opt" data-q="${qi}" data-o="${oi}">${opt}</button>`).join("")}
-    </div>
-  `).join("");
+    </div>`).join("");
 
   document.querySelectorAll(".quiz-opt").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const qi = Number(btn.dataset.q);
-      const oi = Number(btn.dataset.o);
-      const isRight = oi === l.questions[qi].answer;
+      const isRight = Number(btn.dataset.o) === lab.questions[Number(btn.dataset.q)].answer;
       btn.classList.remove("correct", "wrong");
       btn.classList.add(isRight ? "correct" : "wrong");
     });
   });
+}
+
+function selectDialogue(i) {
+  dialogueIndex = i;
+  renderListening();
 }
 
 function updateSpeakingPhrase() {
@@ -242,17 +307,13 @@ function startPronunciationTest() {
   rec.lang = currentDialect;
   rec.interimResults = false;
   rec.maxAlternatives = 1;
-
   res.className = "result-box";
   res.textContent = "🎙 جاري الاستماع... انطق الآن";
-
   rec.onresult = (e) => {
     const heard = e.results[0][0].transcript;
     const ok = normalize(heard) === normalize(target);
     res.className = "result-box " + (ok ? "ok" : "warn");
-    res.textContent = ok
-      ? `🟢 ممتاز! سمع المتصفح: "${heard}"`
-      : `🟠 قريب جداً! سمع المتصفح: "${heard}" — أعد المحاولة بوضوح.`;
+    res.textContent = ok ? `🟢 ممتاز! سمع المتصفح: "${heard}"` : `🟠 قريب جداً! سمع المتصفح: "${heard}" — أعد المحاولة بوضوح.`;
   };
   rec.onerror = () => {
     res.className = "result-box warn";
@@ -261,7 +322,6 @@ function startPronunciationTest() {
   rec.start();
 }
 
-// === الكلمات الشاذة ===
 async function loadIrregular() {
   try {
     const r = await fetch("data/en/irregular.json");
@@ -276,7 +336,7 @@ async function loadIrregular() {
           <td dir="ltr"><strong>${s}</strong></td>
           <td dir="ltr">${p}</td>
           <td>${ar}</td>
-          <td><button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="speakText('${s}, ${p}')">🔊</button></td>
+          <td><button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="speakPluralExplain('${s}', '${p}')">🔊 شرح ونطق</button></td>
         </tr>`).join("");
     }
     if (cBody && data.comparatives) {
@@ -286,7 +346,7 @@ async function loadIrregular() {
           <td dir="ltr">${b}</td>
           <td dir="ltr">${c}</td>
           <td>${ar}</td>
-          <td><button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="speakText('${a}, ${b}, ${c}')">🔊</button></td>
+          <td><button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="speakCompExplain('${a}', '${b}', '${c}')">🔊 شرح ونطق</button></td>
         </tr>`).join("");
     }
     if (vBody && data.verbs) {
@@ -296,15 +356,12 @@ async function loadIrregular() {
           <td dir="ltr">${b}</td>
           <td dir="ltr">${c}</td>
           <td>${ar}</td>
-          <td><button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="speakText('${a}, ${b.replace(" / ", " or ")}, ${c}')">🔊</button></td>
+          <td><button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="speakVerbExplain('${a}', '${b}', '${c}')">🔊 شرح ونطق</button></td>
         </tr>`).join("");
     }
-  } catch (e) {
-    console.warn("irregular.json load failed:", e);
-  }
+  } catch (e) { console.warn("irregular.json:", e); }
 }
 
-// === بنك كلمات المحادثة ===
 async function loadConvWords() {
   const tbody = $("#cw-tbody");
   if (!tbody) return;
@@ -315,6 +372,7 @@ async function loadConvWords() {
     const cats = [...new Set(convWords.map((w) => w.cat))];
     const sel = $("#cw-cat");
     if (sel) {
+      sel.innerHTML = '<option value="all">جميع التصنيفات</option>';
       cats.forEach((c) => {
         const opt = document.createElement("option");
         opt.value = c;
@@ -323,12 +381,9 @@ async function loadConvWords() {
       });
       sel.addEventListener("change", renderConvWords);
     }
-    const search = $("#cw-search");
-    if (search) search.addEventListener("input", renderConvWords);
+    $("#cw-search")?.addEventListener("input", renderConvWords);
     renderConvWords();
-  } catch (e) {
-    console.warn("conversation-words.json load failed:", e);
-  }
+  } catch (e) { console.warn("conversation-words.json:", e); }
 }
 
 function renderConvWords() {
@@ -336,11 +391,7 @@ function renderConvWords() {
   if (!tbody) return;
   const q = ($("#cw-search")?.value || "").trim().toLowerCase();
   const cat = $("#cw-cat")?.value || "all";
-  const filtered = convWords.filter((item) => {
-    const matchCat = cat === "all" || item.cat === cat;
-    const matchQ = !q || item.word.toLowerCase().includes(q) || item.ar.includes(q);
-    return matchCat && matchQ;
-  });
+  const filtered = convWords.filter((item) => (cat === "all" || item.cat === cat) && (!q || item.word.toLowerCase().includes(q) || item.ar.includes(q)));
   if ($("#cw-count")) $("#cw-count").textContent = filtered.length;
   tbody.innerHTML = filtered.map((item) => `
     <tr>
@@ -356,21 +407,34 @@ function renderConvWords() {
     </tr>`).join("");
 }
 
-// === جدول حفظ الكلمات ===
 const WB_KEY = "tm_wordbank";
 function getWordBank() {
   const saved = localStorage.getItem(WB_KEY);
   if (saved) return JSON.parse(saved);
   return [
     { word: "Good morning", meaning: "صباح الخير", category: "تحيات", learned: false },
+    { word: "Thank you", meaning: "شكراً لك", category: "تحيات", learned: false },
+    { word: "Excuse me", meaning: "لو سمحت / عفواً", category: "تحيات", learned: false },
     { word: "Water", meaning: "ماء", category: "يومي", learned: false },
     { word: "Coffee", meaning: "قهوة", category: "يومي", learned: false },
-    { word: "Thank you", meaning: "شكراً لك", category: "تحيات", learned: false }
+    { word: "Bread", meaning: "خبز", category: "طعام", learned: false },
+    { word: "Breakfast", meaning: "إفطار", category: "طعام", learned: false },
+    { word: "Family", meaning: "عائلة", category: "يومي", learned: false },
+    { word: "Friend", meaning: "صديق", category: "يومي", learned: false },
+    { word: "Work", meaning: "عمل", category: "عمل", learned: false },
+    { word: "Study", meaning: "يدرس", category: "دراسة", learned: false },
+    { word: "Teacher", meaning: "معلم", category: "دراسة", learned: false },
+    { word: "Question", meaning: "سؤال", category: "دراسة", learned: false },
+    { word: "Answer", meaning: "إجابة", category: "دراسة", learned: false },
+    { word: "Airport", meaning: "مطار", category: "سفر", learned: false },
+    { word: "Ticket", meaning: "تذكرة", category: "سفر", learned: false },
+    { word: "Passport", meaning: "جواز سفر", category: "سفر", learned: false },
+    { word: "Happy", meaning: "سعيد", category: "مشاعر", learned: false },
+    { word: "Ready", meaning: "جاهز", category: "صفات", learned: false },
+    { word: "Success", meaning: "نجاح", category: "أهداف", learned: false }
   ];
 }
-function saveWordBank(list) {
-  localStorage.setItem(WB_KEY, JSON.stringify(list));
-}
+function saveWordBank(list) { localStorage.setItem(WB_KEY, JSON.stringify(list)); }
 function renderWordBank() {
   const tbody = $("#wb-tbody");
   if (!tbody) return;
@@ -387,51 +451,29 @@ function renderWordBank() {
       <td><button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="deleteWord(${i})">🗑️</button></td>
     </tr>`).join("");
 }
-function toggleWordLearned(i) {
-  const list = getWordBank();
-  list[i].learned = !list[i].learned;
-  saveWordBank(list);
-  renderWordBank();
-}
-function deleteWord(i) {
-  const list = getWordBank();
-  list.splice(i, 1);
-  saveWordBank(list);
-  renderWordBank();
-}
+function toggleWordLearned(i) { const list = getWordBank(); list[i].learned = !list[i].learned; saveWordBank(list); renderWordBank(); }
+function deleteWord(i) { const list = getWordBank(); list.splice(i, 1); saveWordBank(list); renderWordBank(); }
 function initWordBank() {
   renderWordBank();
-  const addBtn = $("#wb-add");
-  if (addBtn) {
-    addBtn.addEventListener("click", () => {
-      const w = $("#wb-word").value.trim();
-      const m = $("#wb-meaning").value.trim();
-      const c = $("#wb-category").value.trim() || "عام";
-      if (!w || !m) return alert("اكتب الكلمة بالإنجليزية والمعنى بالعربية أولاً.");
-      const list = getWordBank();
-      list.unshift({ word: w, meaning: m, category: c, learned: false });
-      saveWordBank(list);
-      $("#wb-word").value = "";
-      $("#wb-meaning").value = "";
-      $("#wb-category").value = "";
-      renderWordBank();
-    });
-  }
+  $("#wb-add")?.addEventListener("click", () => {
+    const w = $("#wb-word").value.trim();
+    const m = $("#wb-meaning").value.trim();
+    const c = $("#wb-category").value.trim() || "عام";
+    if (!w || !m) return alert("اكتب الكلمة بالإنجليزية والمعنى بالعربية أولاً.");
+    const list = getWordBank();
+    list.unshift({ word: w, meaning: m, category: c, learned: false });
+    saveWordBank(list);
+    $("#wb-word").value = ""; $("#wb-meaning").value = ""; $("#wb-category").value = "";
+    renderWordBank();
+  });
 }
 
-// === التهيئة الرئيسية (تربط الأزرار أولاً حتى لا تتعطل أبداً) ===
 async function init() {
-  // 1. تفعيل الثيم واللهجة والتبويبات فوراً
   applyTheme(currentTheme);
   setDialectUI();
-
   $("#theme-select")?.addEventListener("change", (e) => applyTheme(e.target.value));
   $("#speed-select")?.addEventListener("change", (e) => { currentSpeed = Number(e.target.value); });
-
-  document.querySelectorAll(".tab").forEach((tab) => {
-    tab.addEventListener("click", () => switchTab(tab.dataset.tab));
-  });
-
+  document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => switchTab(tab.dataset.tab)));
   document.querySelectorAll(".dialect-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       currentDialect = btn.dataset.dialect;
@@ -442,22 +484,18 @@ async function init() {
     });
   });
 
-  // 2. عرض الأقسام الفورية
   renderLevels();
   renderAlphabet();
-  renderGrammar();
-  renderVerbs();
+  renderListening();
   initWordBank();
 
-  // 3. ربط أزرار المختبرات
   $("#play-dialogue")?.addEventListener("click", () => {
-    if (unitData) speakText(unitData.listening.dialogue.map((d) => d.text).join(". "));
+    const lab = LISTENING_LABS[dialogueIndex];
+    speakText(lab.dialogue.map((d) => d.text).join(". "));
   });
   $("#stop-audio")?.addEventListener("click", () => window.speechSynthesis.cancel());
   $("#toggle-transcript")?.addEventListener("click", () => $("#transcript")?.classList.toggle("hidden"));
-  $("#listen-target")?.addEventListener("click", () => {
-    if (unitData) speakText(unitData.speaking[speakingIndex]);
-  });
+  $("#listen-target")?.addEventListener("click", () => { if (unitData) speakText(unitData.speaking[speakingIndex]); });
   $("#start-mic")?.addEventListener("click", startPronunciationTest);
   $("#prev-phrase")?.addEventListener("click", () => {
     if (!unitData) return;
@@ -470,27 +508,9 @@ async function init() {
     updateSpeakingPhrase();
   });
 
-  // 4. تحميل ملفات JSON بأمان (أي فشل في ملف لا يعطّل الباقي)
-  try {
-    const r = await fetch("data/en/a1-u1.json");
-    if (r.ok) {
-      unitData = await r.json();
-      renderVocab();
-      renderListening();
-      updateSpeakingPhrase();
-    }
-  } catch (e) { console.warn("a1-u1.json:", e); }
-
-  try {
-    const gr = await fetch("data/en/grammar.json");
-    if (gr.ok) { GRAMMAR = await gr.json(); renderGrammar(); }
-  } catch (e) { console.warn("grammar.json:", e); }
-
-  try {
-    const vr = await fetch("data/en/verbs.json");
-    if (vr.ok) { VERBS = await vr.json(); renderVerbs(); }
-  } catch (e) { console.warn("verbs.json:", e); }
-
+  try { const r = await fetch("data/en/a1-u1.json"); if (r.ok) { unitData = await r.json(); renderVocab(); updateSpeakingPhrase(); } } catch (e) {}
+  try { const gr = await fetch("data/en/grammar.json"); if (gr.ok) { GRAMMAR = await gr.json(); renderGrammar(); } } catch (e) {}
+  try { const vr = await fetch("data/en/verbs.json"); if (vr.ok) { VERBS = await vr.json(); renderVerbs(); } } catch (e) {}
   loadIrregular();
   loadConvWords();
 }

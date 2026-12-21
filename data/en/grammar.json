@@ -1,18 +1,130 @@
 ﻿[
-  { "title": "ضمائر الفاعل (Subject Pronouns)", "level": "A1", "desc": "تُستخدم قبل الفعل لتحديد من يقوم بالفعل.", "rule": "I (أنا) • You (أنت) • He (هو) • She (هي) • It (لغير العاقل) • We (نحن) • They (هم)", "ex": "She is a student." },
-  { "title": "ضمائر المفعول به والملكية", "level": "A1", "desc": "للمفعول به أو نسبة الشيء لصاحبه.", "rule": "me/my | you/your | him/his | her/her | it/its | us/our | them/their", "ex": "This is my book. Give it to me." },
-  { "title": "فعل الكينونة (Verb to Be)", "level": "A1", "desc": "يُستخدم لوصف الحالة أو الاسم أو المكان.", "rule": "I am | He/She/It is | You/We/They are | الماضي: was / were", "ex": "I am happy today." },
-  { "title": "أدوات التعريف والنكرة (a / an / the)", "level": "A1", "desc": "a قبل الحرف الساكن، an قبل العلة، the للمحدد.", "rule": "a book | an apple | the sun", "ex": "I ate an apple and read the book." },
-  { "title": "الجمع (Plural Nouns)", "level": "A1", "desc": "لتحويل الاسم المفرد إلى جمع.", "rule": "نضيف s أو es • جمع شاذ: man→men, child→children, foot→feet", "ex": "One child, two children." },
-  { "title": "المضارع البسيط (Present Simple)", "level": "A1", "desc": "للتحدث عن العادات والحقائق اليومية.", "rule": "مع He/She/It نضيف (s) للفعل.", "ex": "He drinks coffee every morning." },
-  { "title": "المضارع المستمر (Present Continuous)", "level": "A1", "desc": "لحدث يقع الآن في لحظة الكلام.", "rule": "am / is / are + Verb-ing", "ex": "She is studying English right now." },
-  { "title": "الماضي البسيط (Past Simple)", "level": "A2", "desc": "لحدث انتهى في الماضي.", "rule": "أفعال منتظمة (+ed) • شاذة (التصريف الثاني)", "ex": "I visited London last year." },
-  { "title": "الماضي المستمر (Past Continuous)", "level": "A2", "desc": "لحدث كان مستمراً في وقت محدد بالماضي.", "rule": "was / were + Verb-ing", "ex": "They were watching TV at 8 PM." },
-  { "title": "المستقبل (will / going to)", "level": "A2", "desc": "will للقرار السريع والوعد، going to للخطة المسبقة.", "rule": "Subject + will / (am/is/are going to) + Verb", "ex": "I am going to travel next week." },
-  { "title": "المضارع التام (Present Perfect)", "level": "B1", "desc": "لحدث بدأ بالماضي وله أثر أو علاقة بالحاضر.", "rule": "have / has + P.P. (التصريف الثالث)", "ex": "I have finished my homework." },
-  { "title": "حروف الجر (in / on / at)", "level": "A1", "desc": "تُستخدم للوقت والمكان.", "rule": "at (الساعة) • on (الأيام والأسطح) • in (الشهور والسنوات والداخل)", "ex": "See you at 8 o'clock on Monday." },
-  { "title": "المقارنة والتفضيل (Comparatives)", "level": "A2", "desc": "للمقارنة بين شيئين أو أكثر.", "rule": "أقصر: taller than / the tallest • أطول: more expensive than / the most", "ex": "This car is faster than that one." },
-  { "title": "الأفعال الناقصة (Modal Verbs)", "level": "B1", "desc": "للتعبير عن القدرة، الإذن، النصيحة، أو الإلزام.", "rule": "can / could / must / should / may / might + Verb", "ex": "You should practice every day." },
-  { "title": "الجمل الشرطية (Conditionals)", "level": "B1", "desc": "لربط السبب بالنتيجة.", "rule": "Type 1: If + Present, will + Verb", "ex": "If you study hard, you will succeed." },
-  { title: "المبني للمجهول (Passive Voice)", "level": "B2", "desc": "عندما يكون التركيز على الحدث لا الفاعل.", "rule": "be + P.P. (التصريف الثالث)", "ex": "English is spoken all over the world." }
+  {
+    "title": "ضمائر الفاعل (Subject Pronouns)",
+    "level": "A1",
+    "desc": "توضع ضمائر الفاعل في بداية الجملة قبل الفعل لتحدد الشخص الذي يقوم بالفعل. تُستخدم بدلاً من تكرار اسم الشخص في كل جملة.",
+    "rule": "I (أنا) • You (أنت/أنتم) • He (هو) • She (هي) • It (لغير العاقل) • We (نحن) • They (هم)",
+    "ex": "She is a student.",
+    "exAr": "هي طالبة."
+  },
+  {
+    "title": "ضمائر المفعول به والملكية",
+    "level": "A1",
+    "desc": "ضمائر المفعول به تأتي بعد الفعل أو حرف الجر لمن وقع عليه الفعل، أما صفات الملكية فتأتي قبل الاسم لتبيّن لمن يعود الشيء.",
+    "rule": "me/my | you/your | him/his | her/her | it/its | us/our | them/their",
+    "ex": "This is my book. Give it to me.",
+    "exAr": "هذا كتابي. أعطني إياه."
+  },
+  {
+    "title": "فعل الكينونة (Verb to Be)",
+    "level": "A1",
+    "desc": "هو أهم فعل في الإنجليزية ويُستخدم للتعريف بالنفس أو وصف الحالة أو المكان. في الماضي يتحول am و is إلى was، وتتحول are إلى were.",
+    "rule": "I am | He/She/It is | You/We/They are | الماضي: was / were",
+    "ex": "I am happy today.",
+    "exAr": "أنا سعيد اليوم."
+  },
+  {
+    "title": "أدوات التعريف والنكرة (a / an / the)",
+    "level": "A1",
+    "desc": "نستخدم a قبل الكلمة المفردة التي تبدأ بصوت ساكن، و an قبل الكلمة التي تبدأ بصوت علة (a, e, i, o, u)، و the للشيء المحدد أو المعروف للطرفين.",
+    "rule": "a book | an apple | the sun",
+    "ex": "I ate an apple and read the book.",
+    "exAr": "أكلت تفاحة وقرأت الكتاب."
+  },
+  {
+    "title": "الجمع (Plural Nouns)",
+    "level": "A1",
+    "desc": "لتحويل الاسم المفرد إلى جمع نضيف عادةً s، وإذا انتهت الكلمة بـ s, sh, ch, x, o نضيف es. توجد أيضاً أسماء شاذة يتغير شكلها بالكامل ولا نضيف لها s.",
+    "rule": "نضيف s أو es • شاذ: man→men, child→children, foot→feet",
+    "ex": "One child, two children.",
+    "exAr": "طفل واحد، طفلان."
+  },
+  {
+    "title": "المضارع البسيط (Present Simple)",
+    "level": "A1",
+    "desc": "يُستخدم للحديث عن العادات اليومية المتكررة والحقائق العامة. القاعدة الأهم: إذا كان الفاعل he أو she أو it نضيف حرف s إلى نهاية الفعل.",
+    "rule": "I/You/We/They + Verb | He/She/It + Verb-s",
+    "ex": "He drinks coffee every morning.",
+    "exAr": "هو يشرب القهوة كل صباح."
+  },
+  {
+    "title": "المضارع المستمر (Present Continuous)",
+    "level": "A1",
+    "desc": "يُستخدم لوصف فعل يحدث الآن في لحظة الكلام. يتكون من فعل الكينونة (am / is / are) متبوعاً بالفعل مضافاً إليه ing.",
+    "rule": "am / is / are + Verb-ing",
+    "ex": "She is studying English right now.",
+    "exAr": "هي تدرس الإنجليزية الآن."
+  },
+  {
+    "title": "الماضي البسيط (Past Simple)",
+    "level": "A2",
+    "desc": "يُستخدم للحديث عن حدث بدأ وانتهى في الماضي في وقت معروف. الأفعال المنتظمة نضيف لها ed، أما الأفعال الشاذة فيُحفظ تصريفها الثاني.",
+    "rule": "أفعال منتظمة (+ed) • شاذة (التصريف الثاني)",
+    "ex": "I visited London last year.",
+    "exAr": "زرت لندن العام الماضي."
+  },
+  {
+    "title": "الماضي المستمر (Past Continuous)",
+    "level": "A2",
+    "desc": "يُستخدم لوصف فعل كان مستمراً في وقت محدد في الماضي، وغالباً ما يأتي مع فعل آخر قصير قاطعه.",
+    "rule": "was / were + Verb-ing",
+    "ex": "They were watching TV at 8 PM.",
+    "exAr": "كانوا يشاهدون التلفاز الساعة الثامنة مساءً."
+  },
+  {
+    "title": "المستقبل (will / going to)",
+    "level": "A2",
+    "desc": "نستخدم will للقرارات السريعة والوعود والتوقعات، ونستخدم going to للخطط والنوايا التي اتخذتها مسبقاً قبل لحظة الكلام.",
+    "rule": "Subject + will / (am/is/are going to) + Verb",
+    "ex": "I am going to travel next week.",
+    "exAr": "سأسافر الأسبوع القادم."
+  },
+  {
+    "title": "المضارع التام (Present Perfect)",
+    "level": "B1",
+    "desc": "يربط بين الماضي والحاضر؛ نستخدمه لحدث انتهى لتوه أو له أثر واضح الآن، أو لخبرة حياتية دون تحديد وقت دقيق.",
+    "rule": "have / has + P.P. (التصريف الثالث)",
+    "ex": "I have finished my homework.",
+    "exAr": "لقد أنهيت واجبي المنزلي."
+  },
+  {
+    "title": "حروف الجر (in / on / at)",
+    "level": "A1",
+    "desc": "تُستخدم للوقت والمكان: at للساعة المحددة والأماكن الدقيقة، on للأيام والتواريخ والأسطح، و in للشهور والسنوات والفترات الطويلة.",
+    "rule": "at (الساعة) • on (الأيام) • in (الشهور والسنوات)",
+    "ex": "See you at 8 o'clock on Monday.",
+    "exAr": "أراك الساعة الثامنة يوم الإثنين."
+  },
+  {
+    "title": "المقارنة والتفضيل (Comparatives)",
+    "level": "A2",
+    "desc": "للصفات القصيرة نضيف er للمقارنة بين اثنين و est للتفضيل، وللصفات الطويلة نضع more قبل الصفة للمقارنة و the most للتفضيل.",
+    "rule": "قصير: taller than / the tallest • طويل: more / the most",
+    "ex": "This car is faster than that one.",
+    "exAr": "هذه السيارة أسرع من تلك."
+  },
+  {
+    "title": "الأفعال الناقصة (Modal Verbs)",
+    "level": "B1",
+    "desc": "تُستخدم للتعبير عن القدرة (can)، النصيحة (should)، الإلزام (must)، أو الإذن (may). يأتي الفعل بعدها دائماً بصيغته الأساسية بدون أي إضافة.",
+    "rule": "can / could / must / should / may + Base Verb",
+    "ex": "You should practice every day.",
+    "exAr": "يجب عليك أن تتدرب كل يوم."
+  },
+  {
+    "title": "الجمل الشرطية (Conditionals)",
+    "level": "B1",
+    "desc": "تربط بين شرط ونتيجة. النوع الأول يُستخدم للحديث عن مواقف محتملة الحدوث في المستقبل: إذا تحقق الشرط في المضارع، ستحدث النتيجة بـ will.",
+    "rule": "If + Present Simple, will + Base Verb",
+    "ex": "If you study hard, you will succeed.",
+    "exAr": "إذا درست بجد، ستنجح."
+  },
+  {
+    "title": "المبني للمجهول (Passive Voice)",
+    "level": "B2",
+    "desc": "نستخدمه عندما يكون الفعل أو النتيجة أهم من الشخص الذي قام بالفعل، أو عندما لا نعرف الفاعل. يتكون من فعل الكينونة + التصريف الثالث.",
+    "rule": "be (am/is/are/was/were) + P.P.",
+    "ex": "English is spoken all over the world.",
+    "exAr": "اللغة الإنجليزية يُتحدَّث بها في كل أنحاء العالم."
+  }
 ]
