@@ -45,22 +45,75 @@
 
   <main class="container">
     <section class="unit-banner">
-      <span class="badge">المستوى A1 • الوحدة 1</span>
+      <span class="badge" id="active-level-badge">المستوى A1 • الوحدة 1</span>
       <h2 id="unit-title">التحيات والحياة اليومية (Greetings & Daily Basics)</h2>
     </section>
 
     <nav class="tabs">
-      <button class="tab active" data-tab="vocab">📖 القاموس المرئي</button>
+      <button class="tab active" data-tab="levels">🎓 المستويات</button>
+      <button class="tab" data-tab="alphabet">🔤 الحروف ونطقها</button>
+      <button class="tab" data-tab="vocab">📖 القاموس المرئي</button>
+      <button class="tab" data-tab="grammar">📘 القواعد</button>
+      <button class="tab" data-tab="verbs">⚡ الأفعال</button>
       <button class="tab" data-tab="listening">🎧 مختبر الاستماع</button>
       <button class="tab" data-tab="speaking">🎤 مختبر النطق</button>
     </nav>
 
-    <!-- القاموس المرئي -->
-    <section id="tab-vocab" class="tab-panel active">
+    <!-- 1. المستويات -->
+    <section id="tab-levels" class="tab-panel active">
+      <div class="section-intro">
+        <h3>اختر مستواك للبدء في رحلة التعلم</h3>
+        <p>المنهج متدرج وفق الإطار الأوروبي المشترك (CEFR) من الصفر حتى الإتقان التام.</p>
+      </div>
+      <div id="levels-grid" class="grid"></div>
+    </section>
+
+    <!-- 2. الحروف ونطقها -->
+    <section id="tab-alphabet" class="tab-panel">
+      <div class="section-intro">
+        <h3>الحروف الإنجليزية الـ 26 ونطقها الصوتي</h3>
+        <p>اضغط على أي حرف أو زر «استمع» لسماع نطقه باللهجة الأمريكية أو البريطانية.</p>
+      </div>
+      <div id="alphabet-grid" class="alphabet-grid"></div>
+    </section>
+
+    <!-- 3. القاموس المرئي -->
+    <section id="tab-vocab" class="tab-panel">
       <div id="vocab-grid" class="grid"></div>
     </section>
 
-    <!-- مختبر الاستماع -->
+    <!-- 4. القواعد -->
+    <section id="tab-grammar" class="tab-panel">
+      <div class="section-intro">
+        <h3>أساسيات قواعد اللغة الإنجليزية</h3>
+        <p>شرح مبسط مع أمثلة صوتية تفاعلية.</p>
+      </div>
+      <div id="grammar-grid" class="grid"></div>
+    </section>
+
+    <!-- 5. الأفعال -->
+    <section id="tab-verbs" class="tab-panel">
+      <div class="section-intro">
+        <h3>أهم الأفعال الإنجليزية الشائعة</h3>
+        <p>اضغط على زر الصوت بجانب أي فعل لسماع نطقه في المضارع والماضي والتصريف الثالث.</p>
+      </div>
+      <div class="card table-wrap">
+        <table class="verbs-table">
+          <thead>
+            <tr>
+              <th>الفعل (المضارع)</th>
+              <th>الماضي (Past)</th>
+              <th>التصريف الثالث (P.P.)</th>
+              <th>المعنى</th>
+              <th>استماع</th>
+            </tr>
+          </thead>
+          <tbody id="verbs-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. مختبر الاستماع -->
     <section id="tab-listening" class="tab-panel">
       <div class="card lab-card">
         <h3>🎧 استمع للمحادثة ثم أجب عن الأسئلة</h3>
@@ -74,7 +127,7 @@
       </div>
     </section>
 
-    <!-- مختبر النطق -->
+    <!-- 7. مختبر النطق -->
     <section id="tab-speaking" class="tab-panel">
       <div class="card lab-card center">
         <p class="hint">لأفضل دقة في اختبار النطق، استخدم متصفح Chrome أو Edge.</p>
