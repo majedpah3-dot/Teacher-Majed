@@ -56,6 +56,7 @@
       <button class="tab" data-tab="grammar">📘 القواعد</button>
       <button class="tab" data-tab="verbs">⚡ الأفعال</button>
       <button class="tab" data-tab="irregular">🔀 الكلمات الشاذة</button>
+      <button class="tab" data-tab="convwords">💬 كلمات المحادثة</button>
       <button class="tab" data-tab="wordbank">📓 جدول حفظ الكلمات</button>
       <button class="tab" data-tab="listening">🎧 مختبر الاستماع</button>
       <button class="tab" data-tab="speaking">🎤 مختبر النطق</button>
@@ -207,6 +208,35 @@
         </table>
       </div>
     </section>
+      <!-- 10. بنك كلمات المحادثة -->
+    <section id="tab-convwords" class="tab-panel">
+      <div class="section-intro">
+        <h3>بنك كلمات المحادثة اليومية (مرتبة ومدققة مع الصوت)</h3>
+        <p>ابحث عن أي كلمة أو صفِّها حسب التصنيف، واستمع لنطقها الصحيح باللهجتين الأمريكية والبريطانية.</p>
+      </div>
+      <div class="card" style="margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <input id="cw-search" type="text" placeholder="ابحث بالعربية أو الإنجليزية..." style="flex:2;min-width:200px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:15px;" />
+        <select id="cw-cat" style="flex:1;min-width:160px;">
+          <option value="all">جميع التصنيفات</option>
+        </select>
+        <span style="font-size:15px;color:var(--muted);">العدد: <strong id="cw-count">0</strong></span>
+      </div>
+      <div class="card table-wrap">
+        <table class="verbs-table">
+          <thead>
+            <tr>
+              <th>الكلمة</th>
+              <th>الترجمة</th>
+              <th>النطق</th>
+              <th>التصنيف</th>
+              <th>مثال مسموع</th>
+              <th>استماع</th>
+            </tr>
+          </thead>
+          <tbody id="cw-tbody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -216,4 +246,5 @@
   <script src="app.js"></script>
 </body>
 </html>
+
 

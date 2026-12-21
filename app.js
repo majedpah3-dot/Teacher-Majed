@@ -398,3 +398,52 @@ document.addEventListener("DOMContentLoaded", () => {
   loadIrregular();
   initWordBank();
 });
+
+// === بنك كلمات المحادثة ===
+let convWords = [];
+async function loadConvWords() {
+  const tbody = document.querySelector("#cw-tbody");
+  if (!tbody) return;
+  try {
+    const r = await fetch("data/en/conversation-words.json");
+    convWords = await r.json();
+    const cats = [...new Set(convWords.map((w) => w.cat))];
+    const sel = document.querySelector("#cw-cat");
+    cats.forEach((c) => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      sel.appendChild(opt);
+    });
+    renderConvWords();
+    document.querySelector("#cw-search").addEventListener("input", renderConvWords);
+    sel.addEventListener("change", renderConvWords);
+  } catch (e) {
+    console.warn("Could not load conversation-words.json", e);
+  }
+}
+
+function renderConvWords() {
+  const q = (document.querySelector("#cw-search")?.value || "").trim().toLowerCase();
+  const cat = document.querySelector("#cw-cat")?.value || "all";
+  const filtered = convWords.filter((item) => {
+    const matchCat = cat === "all" || item.cat === cat;
+    const matchQ = !q || item.word.toLowerCase().includes(q) || item.ar.includes(q);
+    return matchCat && matchQ;
+  });
+  document.querySelector("#cw-count").textContent = filtered.length;
+  document.querySelector("#cw-tbody").innerHTML = filtered.map((item) => `
+    <tr>
+      <td dir="ltr"><strong>${item.word}</strong></td>
+      <td>${item.ar}</td>
+      <td>${item.pron}</td>
+      <td>${item.cat}</td>
+      <td dir="ltr" style="font-size:14px;">${item.ex}</td>
+      <td>
+        <button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="speakText('${item.word.replace(/'/g, "\\'")}')">🔊 كلمة</button>
+        <button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="speakText('${item.ex.replace(/'/g, "\\'")}')">جملة</button>
+      </td>
+    </tr>`).join("");
+}
+
+document.addEventListener("DOMContentLoaded", loadConvWords);
