@@ -780,3 +780,71 @@ document.addEventListener("DOMContentLoaded", () => {
     updateGlobalProgress();
   }, 300);
 });
+
+// === تحديث صيغة نطق الأفعال والكلمات الشاذة + اختيار الصوت اليدوي ===
+let selectedVoiceName = localStorage.getItem("tm_voice_name") || "auto";
+
+function populateVoiceSelect() {
+  const sel = $("#voice-select");
+  if (!sel || !("speechSynthesis" in window)) return;
+  const voices = (window.speechSynthesis.getVoices() || []).filter((v) =>
+    v.lang.toLowerCase().startsWith("en")
+  );
+  sel.innerHTML = `<option value="auto">🎙️ صوت تلقائي (${currentDialect === "en-GB" ? "UK" : "US"})</option>` +
+    voices.map((v) => `<option value="${v.name}">${v.name} (${v.lang})</option>`).join("");
+  if ([...sel.options].some((o) => o.value === selectedVoiceName)) {
+    sel.value = selectedVoiceName;
+  } else {
+    sel.value = "auto";
+  }
+}
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.addEventListener("voiceschanged", populateVoiceSelect);
+}
+
+// إعادة تعريف speakText لاستخدام الصوت الذي اختاره المستخدم يدوياً إن وجد
+speakText = function (text) {
+  if (!("speechSynthesis" in window)) {
+    alert("المتصفح لا يدعم النطق الصوتي.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = currentDialect;
+  u.rate = currentSpeed;
+
+  const allVoices = window.speechSynthesis.getVoices() || [];
+  let chosen = null;
+  if (selectedVoiceName && selectedVoiceName !== "auto") {
+    chosen = allVoices.find((v) => v.name === selectedVoiceName) || null;
+  }
+  if (!chosen) {
+    chosen = getBestFemaleVoice(currentDialect);
+    u.pitch = 1.05;
+  }
+  if (chosen) {
+    u.voice = chosen;
+    u.lang = chosen.lang;
+  }
+  window.speechSynthesis.speak(u);
+};
+
+// صيغة نطق الأفعال المطلوبة تماماً
+speakVerbExplain = function (base, past, pp) {
+  const cleanPast = String(past).replace(" / ", " or ");
+  speakText(`Present verb: ${base}. Past tense: ${cleanPast}. Past participle: ${pp}.`);
+};
+
+// ربط حدث تغيير الصوت وحفظه في المتصفح
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(populateVoiceSelect, 250);
+  const sel = $("#voice-select");
+  if (sel) {
+    sel.addEventListener("change", (e) => {
+      selectedVoiceName = e.target.value;
+      localStorage.setItem("tm_voice_name", selectedVoiceName);
+      speakText("Hello, this is your selected voice.");
+    });
+  }
+});
