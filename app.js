@@ -288,3 +288,113 @@ async function init() {
 
 init();
 
+
+// === الكلمات الشاذة ===
+async function loadIrregular() {
+  try {
+    const r = await fetch("data/en/irregular.json");
+    const data = await r.json();
+    const pBody = document.querySelector("#irregular-plurals-tbody");
+    const cBody = document.querySelector("#irregular-comp-tbody");
+    const vBody = document.querySelector("#irregular-verbs-tbody");
+    if (pBody) {
+      pBody.innerHTML = data.plurals.map(([s, p, ar]) => `
+        <tr>
+          <td dir="ltr"><strong>${s}</strong></td>
+          <td dir="ltr">${p}</td>
+          <td>${ar}</td>
+          <td><button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="speakText('${s}, ${p}')">🔊</button></td>
+        </tr>`).join("");
+    }
+    if (cBody) {
+      cBody.innerHTML = data.comparatives.map(([a, b, c, ar]) => `
+        <tr>
+          <td dir="ltr"><strong>${a}</strong></td>
+          <td dir="ltr">${b}</td>
+          <td dir="ltr">${c}</td>
+          <td>${ar}</td>
+          <td><button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="speakText('${a}, ${b}, ${c}')">🔊</button></td>
+        </tr>`).join("");
+    }
+    if (vBody) {
+      vBody.innerHTML = data.verbs.map(([a, b, c, ar]) => `
+        <tr>
+          <td dir="ltr"><strong>${a}</strong></td>
+          <td dir="ltr">${b}</td>
+          <td dir="ltr">${c}</td>
+          <td>${ar}</td>
+          <td><button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="speakText('${a}, ${b.replace(" / ", " or ")}, ${c}')">🔊</button></td>
+        </tr>`).join("");
+    }
+  } catch (e) {
+    console.warn("Could not load irregular.json", e);
+  }
+}
+
+// === جدول حفظ الكلمات (Word Bank) ===
+const WB_KEY = "tm_wordbank";
+function getWordBank() {
+  const saved = localStorage.getItem(WB_KEY);
+  if (saved) return JSON.parse(saved);
+  return [
+    { word: "Good morning", meaning: "صباح الخير", category: "تحيات", learned: false },
+    { word: "Water", meaning: "ماء", category: "يومي", learned: false },
+    { word: "Coffee", meaning: "قهوة", category: "يومي", learned: false },
+    { word: "Thank you", meaning: "شكراً لك", category: "تحيات", learned: false }
+  ];
+}
+function saveWordBank(list) {
+  localStorage.setItem(WB_KEY, JSON.stringify(list));
+}
+function renderWordBank() {
+  const tbody = document.querySelector("#wb-tbody");
+  if (!tbody) return;
+  const list = getWordBank();
+  document.querySelector("#wb-total").textContent = list.length;
+  document.querySelector("#wb-done").textContent = list.filter((x) => x.learned).length;
+  tbody.innerHTML = list.map((item, i) => `
+    <tr>
+      <td><input type="checkbox" ${item.learned ? "checked" : ""} onchange="toggleWordLearned(${i})" style="width:20px;height:20px;cursor:pointer;" /></td>
+      <td dir="ltr"><strong>${item.word}</strong></td>
+      <td>${item.meaning}</td>
+      <td>${item.category || "-"}</td>
+      <td><button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="speakText('${item.word.replace(/'/g, "\\'")}')">🔊</button></td>
+      <td><button class="btn btn-outline" style="padding:4px 10px;font-size:14px;" onclick="deleteWord(${i})">🗑️</button></td>
+    </tr>`).join("");
+}
+function toggleWordLearned(i) {
+  const list = getWordBank();
+  list[i].learned = !list[i].learned;
+  saveWordBank(list);
+  renderWordBank();
+}
+function deleteWord(i) {
+  const list = getWordBank();
+  list.splice(i, 1);
+  saveWordBank(list);
+  renderWordBank();
+}
+function initWordBank() {
+  renderWordBank();
+  const addBtn = document.querySelector("#wb-add");
+  if (addBtn) {
+    addBtn.addEventListener("click", () => {
+      const w = document.querySelector("#wb-word").value.trim();
+      const m = document.querySelector("#wb-meaning").value.trim();
+      const c = document.querySelector("#wb-category").value.trim() || "عام";
+      if (!w || !m) return alert("اكتب الكلمة بالإنجليزية والمعنى بالعربية أولاً.");
+      const list = getWordBank();
+      list.unshift({ word: w, meaning: m, category: c, learned: false });
+      saveWordBank(list);
+      document.querySelector("#wb-word").value = "";
+      document.querySelector("#wb-meaning").value = "";
+      document.querySelector("#wb-category").value = "";
+      renderWordBank();
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadIrregular();
+  initWordBank();
+});

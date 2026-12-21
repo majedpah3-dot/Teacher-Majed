@@ -1,0 +1,48 @@
+﻿{
+  "plurals": [
+    ["man", "men", "رجل / رجال"],
+    ["woman", "women", "امرأة / نساء"],
+    ["child", "children", "طفل / أطفال"],
+    ["person", "people", "شخص / أشخاص"],
+    ["tooth", "teeth", "سن / أسنان"],
+    ["foot", "feet", "قدم / أقدام"],
+    ["mouse", "mice", "فأر / فئران"],
+    ["goose", "geese", "إوزة / إوز"],
+    ["sheep", "sheep", "خروف / خراف"],
+    ["fish", "fish", "سمكة / أسماك"],
+    ["deer", "deer", "غزال / غزلان"],
+    ["leaf", "leaves", "ورقة شجر / أوراق"],
+    ["knife", "knives", "سكين / سكاكين"],
+    ["wife", "wives", "زوجة / زوجات"],
+    ["life", "lives", "حياة / أرواح"]
+  ],
+  "comparatives": [
+    ["good", "better", "the best", "جيد / أفضل / الأفضل"],
+    ["bad", "worse", "the worst", "سيئ / أسوأ / الأسوأ"],
+    ["far", "farther / further", "the farthest / furthest", "بعيد / أبعد / الأبعد"],
+    ["little", "less", "the least", "قليل / أقل / الأقل"],
+    ["many / much", "more", "the most", "كثير / أكثر / الأكثر"]
+  ],
+  "verbs": [
+    ["be", "was / were", "been", "يكون"],
+    ["go", "went", "gone", "يذهب"],
+    ["do", "did", "done", "يفعل"],
+    ["have", "had", "had", "يملك"],
+    ["see", "saw", "seen", "يرى"],
+    ["take", "took", "taken", "يأخذ"],
+    ["give", "gave", "given", "يعطي"],
+    ["make", "made", "made", "يصنع"],
+    ["know", "knew", "known", "يعرف"],
+    ["think", "thought", "thought", "يفكر / يعتقد"],
+    ["buy", "bought", "bought", "يشتري"],
+    ["bring", "brought", "brought", "يجلب"],
+    ["write", "wrote", "written", "يكتب"],
+    ["read", "read", "read", "يقرأ"],
+    ["speak", "spoke", "spoken", "يتكلم"],
+    ["eat", "ate", "eaten", "يأكل"],
+    ["drink", "drank", "drunk", "يشرب"],
+    ["sleep", "slept", "slept", "ينام"],
+    ["run", "ran", "run", "يجري"],
+    ["come", "came", "come", "يأتي"]
+  ]
+}

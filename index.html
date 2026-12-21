@@ -55,6 +55,8 @@
       <button class="tab" data-tab="vocab">📖 القاموس المرئي</button>
       <button class="tab" data-tab="grammar">📘 القواعد</button>
       <button class="tab" data-tab="verbs">⚡ الأفعال</button>
+      <button class="tab" data-tab="irregular">🔀 الكلمات الشاذة</button>
+      <button class="tab" data-tab="wordbank">📓 جدول حفظ الكلمات</button>
       <button class="tab" data-tab="listening">🎧 مختبر الاستماع</button>
       <button class="tab" data-tab="speaking">🎤 مختبر النطق</button>
     </nav>
@@ -143,6 +145,68 @@
         </div>
       </div>
     </section>
+      <!-- 8. الكلمات الشاذة -->
+    <section id="tab-irregular" class="tab-panel">
+      <div class="section-intro">
+        <h3>الكلمات الشاذة في اللغة الإنجليزية</h3>
+        <p>تشمل الجمع الشاذ، المقارنة والتفضيل الشاذة، وأهم الأفعال الشاذة مع النطق الصوتي.</p>
+      </div>
+      <div class="card table-wrap" style="margin-bottom:18px;">
+        <h4 style="margin-bottom:10px;color:var(--primary-dark);">1. الجمع الشاذ (Irregular Plurals)</h4>
+        <table class="verbs-table">
+          <thead><tr><th>المفرد</th><th>الجمع الشاذ</th><th>المعنى</th><th>استماع</th></tr></thead>
+          <tbody id="irregular-plurals-tbody"></tbody>
+        </table>
+      </div>
+      <div class="card table-wrap" style="margin-bottom:18px;">
+        <h4 style="margin-bottom:10px;color:var(--primary-dark);">2. المقارنة والتفضيل الشاذة</h4>
+        <table class="verbs-table">
+          <thead><tr><th>الصفة</th><th>المقارنة</th><th>التفضيل</th><th>المعنى</th><th>استماع</th></tr></thead>
+          <tbody id="irregular-comp-tbody"></tbody>
+        </table>
+      </div>
+      <div class="card table-wrap">
+        <h4 style="margin-bottom:10px;color:var(--primary-dark);">3. الأفعال الشاذة (Irregular Verbs)</h4>
+        <table class="verbs-table">
+          <thead><tr><th>المضارع</th><th>الماضي</th><th>التصريف الثالث</th><th>المعنى</th><th>استماع</th></tr></thead>
+          <tbody id="irregular-verbs-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. جدول حفظ الكلمات -->
+    <section id="tab-wordbank" class="tab-panel">
+      <div class="section-intro">
+        <h3>جدول حفظ كلماتي الإنجليزية</h3>
+        <p>أضف أي كلمة جديدة تتعلمها، استمع لنطقها، وحدد الكلمات التي حفظتها (تُحفظ تلقائياً في متصفحك).</p>
+      </div>
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <input id="wb-word" type="text" placeholder="الكلمة بالإنجليزية (مثال: Success)" dir="ltr" style="flex:1;min-width:170px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:15px;" />
+          <input id="wb-meaning" type="text" placeholder="المعنى بالعربية" style="flex:1;min-width:150px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:15px;" />
+          <input id="wb-category" type="text" placeholder="التصنيف (حياة، عمل، سفر...)" style="flex:1;min-width:150px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:15px;" />
+          <button id="wb-add" class="btn btn-primary">➕ إضافة كلمة</button>
+        </div>
+        <div style="margin-top:12px;font-size:15px;color:var(--muted);">
+          إجمالي الكلمات: <strong id="wb-total">0</strong> | تم حفظها: <strong id="wb-done" style="color:#059669;">0</strong>
+        </div>
+      </div>
+      <div class="card table-wrap">
+        <table class="verbs-table">
+          <thead>
+            <tr>
+              <th>تم الحفظ</th>
+              <th>الكلمة</th>
+              <th>المعنى</th>
+              <th>التصنيف</th>
+              <th>استماع</th>
+              <th>حذف</th>
+            </tr>
+          </thead>
+          <tbody id="wb-tbody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -152,3 +216,4 @@
   <script src="app.js"></script>
 </body>
 </html>
+
