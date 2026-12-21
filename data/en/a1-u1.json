@@ -1,0 +1,114 @@
+﻿{
+  "id": "a1-u1",
+  "level": "A1",
+  "title": "Greetings & Daily Basics",
+  "titleAr": "التحيات والحياة اليومية",
+  "vocabulary": [
+    {
+      "id": "good-morning",
+      "word": "Good morning",
+      "meaningAr": "صباح الخير",
+      "pronunciationAr": "غود مورنينغ",
+      "image": "media/images/morning_sun.webp",
+      "emoji": "🌅",
+      "example": "Good morning, Teacher Majed!",
+      "dialectNote": {
+        "en-US": "Clear R sound in morning.",
+        "en-GB": "Softer/silent R sound in morning."
+      }
+    },
+    {
+      "id": "coffee",
+      "word": "Coffee",
+      "meaningAr": "قهوة",
+      "pronunciationAr": "كوفي",
+      "image": "media/images/coffee_cup.webp",
+      "emoji": "☕",
+      "example": "I want a cup of coffee, please.",
+      "dialectNote": {
+        "en-US": "Sounds like 'KAW-fee'.",
+        "en-GB": "Sounds like 'KO-fee' (short O)."
+      }
+    },
+    {
+      "id": "water",
+      "word": "Water",
+      "meaningAr": "ماء",
+      "pronunciationAr": "ووتر",
+      "image": "media/images/water_glass.webp",
+      "emoji": "🥛",
+      "example": "Can I have some water?",
+      "dialectNote": {
+        "en-US": "Soft T (sounds like 'WAA-der').",
+        "en-GB": "Clear T, silent R (sounds like 'WAW-tuh')."
+      }
+    },
+    {
+      "id": "nice-to-meet-you",
+      "word": "Nice to meet you",
+      "meaningAr": "سررت بلقائك",
+      "pronunciationAr": "نايس تو ميت يو",
+      "image": "media/images/shaking_hands.webp",
+      "emoji": "🤝",
+      "example": "Hello! Nice to meet you.",
+      "dialectNote": {
+        "en-US": "Often blended quickly as 'meetcha'.",
+        "en-GB": "Clear pronunciation of 'meet you'."
+      }
+    },
+    {
+      "id": "thank-you",
+      "word": "Thank you",
+      "meaningAr": "شكراً لك",
+      "pronunciationAr": "ثانك يو",
+      "image": "media/images/thank_you.webp",
+      "emoji": "🙏",
+      "example": "Thank you very much!",
+      "dialectNote": {
+        "en-US": "Common reply: You're welcome.",
+        "en-GB": "Common reply: Cheers / No problem."
+      }
+    },
+    {
+      "id": "goodbye",
+      "word": "Goodbye",
+      "meaningAr": "إلى اللقاء",
+      "pronunciationAr": "غودباي",
+      "image": "media/images/goodbye_wave.webp",
+      "emoji": "👋",
+      "example": "Goodbye, see you tomorrow!",
+      "dialectNote": {
+        "en-US": "Casual: Bye / See ya!",
+        "en-GB": "Casual: Bye / Cheers!"
+      }
+    }
+  ],
+  "listening": {
+    "title": "Morning Conversation",
+    "dialogue": [
+      { "speaker": "A", "text": "Good morning!" },
+      { "speaker": "B", "text": "Good morning! Coffee or water?" },
+      { "speaker": "A", "text": "Water, please. Thank you." },
+      { "speaker": "B", "text": "You're welcome. Goodbye!" }
+    ],
+    "questions": [
+      {
+        "q": "ماذا طلب المتحدث الأول؟",
+        "options": ["Coffee (قهوة)", "Water (ماء)"],
+        "answer": 1
+      },
+      {
+        "q": "متى دارت هذه المحادثة؟",
+        "options": ["في الصباح (Good morning)", "في المساء (Good evening)"],
+        "answer": 0
+      }
+    ]
+  },
+  "speaking": [
+    "Good morning",
+    "Coffee, please",
+    "Water, please",
+    "Nice to meet you",
+    "Thank you very much"
+  ]
+}

@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher-Majed | منصة المعلم ماجد لتعليم اللغات</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🎧</span>
+      <div>
+        <h1>Teacher-Majed</h1>
+        <p>منصة المعلم ماجد لتعليم اللغات بالصوت والصورة</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="dialect-switch" role="group" aria-label="اختيار اللهجة">
+        <button id="btn-us" class="dialect-btn active" data-dialect="en-US">🇺🇸 US</button>
+        <button id="btn-gb" class="dialect-btn" data-dialect="en-GB">🇬🇧 UK</button>
+      </div>
+      <select id="speed-select" aria-label="سرعة الصوت">
+        <option value="0.75">0.75x بطيء</option>
+        <option value="1" selected>1x عادي</option>
+        <option value="1.25">1.25x سريع</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="unit-banner">
+      <span class="badge">المستوى A1 • الوحدة 1</span>
+      <h2 id="unit-title">التحيات والحياة اليومية (Greetings & Daily Basics)</h2>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="vocab">📖 القاموس المرئي</button>
+      <button class="tab" data-tab="listening">🎧 مختبر الاستماع</button>
+      <button class="tab" data-tab="speaking">🎤 مختبر النطق</button>
+    </nav>
+
+    <!-- القاموس المرئي -->
+    <section id="tab-vocab" class="tab-panel active">
+      <div id="vocab-grid" class="grid"></div>
+    </section>
+
+    <!-- مختبر الاستماع -->
+    <section id="tab-listening" class="tab-panel">
+      <div class="card lab-card">
+        <h3>🎧 استمع للمحادثة ثم أجب عن الأسئلة</h3>
+        <div class="btn-row">
+          <button id="play-dialogue" class="btn btn-primary">▶ تشغيل المحادثة</button>
+          <button id="stop-audio" class="btn btn-secondary">⏹ إيقاف</button>
+          <button id="toggle-transcript" class="btn btn-outline">👁 إظهار / إخفاء النص</button>
+        </div>
+        <div id="transcript" class="transcript hidden" dir="ltr"></div>
+        <div id="quiz-container" class="quiz"></div>
+      </div>
+    </section>
+
+    <!-- مختبر النطق -->
+    <section id="tab-speaking" class="tab-panel">
+      <div class="card lab-card center">
+        <p class="hint">لأفضل دقة في اختبار النطق، استخدم متصفح Chrome أو Edge.</p>
+        <div id="speaking-phrase" class="big-phrase" dir="ltr">Good morning</div>
+        <div class="btn-row">
+          <button id="listen-target" class="btn btn-secondary">🔊 استمع للنطق الصحيح</button>
+          <button id="start-mic" class="btn btn-primary">🎤 اضغط وانطق</button>
+        </div>
+        <div id="speaking-result" class="result-box">اضغط على زر الميكروفون ثم انطق العبارة أعلاه.</div>
+        <div class="btn-row">
+          <button id="prev-phrase" class="btn btn-outline">← السابقة</button>
+          <button id="next-phrase" class="btn btn-outline">التالية →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    جميع الحقوق محفوظة © 2026 | تصميم وإعداد: <strong>المعلم ماجد (Teacher-Majed)</strong>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

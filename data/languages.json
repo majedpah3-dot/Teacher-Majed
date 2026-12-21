@@ -1,0 +1,20 @@
+﻿{
+  "defaultLanguage": "en",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "nameAr": "الإنجليزية",
+      "status": "active",
+      "dialects": [
+        { "code": "en-US", "label": "US", "flag": "🇺🇸" },
+        { "code": "en-GB", "label": "UK", "flag": "🇬🇧" }
+      ],
+      "units": [
+        { "id": "a1-u1", "level": "A1", "title": "Greetings & Daily Basics", "titleAr": "التحيات والحياة اليومية", "file": "data/en/a1-u1.json" }
+      ]
+    },
+    { "code": "fr", "name": "Français", "nameAr": "الفرنسية", "status": "planned", "dialects": [], "units": [] },
+    { "code": "es", "name": "Español", "nameAr": "الإسبانية", "status": "planned", "dialects": [], "units": [] }
+  ]
+}
