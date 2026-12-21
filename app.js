@@ -612,3 +612,171 @@ async function loadPronRules() {
 document.addEventListener("DOMContentLoaded", () => {
   loadPronRules();
 });
+
+// === تحديث شريط التقدم العام ===
+function updateGlobalProgress() {
+  const bar = $("#global-progress-bar");
+  const txt = $("#global-progress-text");
+  if (!bar || !txt) return;
+  const list = getWordBank();
+  const learned = list.filter((x) => x.learned).length;
+  const wordPct = list.length ? Math.min(100, Math.round((learned / list.length) * 100)) : 0;
+  const bestQuiz = Number(localStorage.getItem("tm_best_quiz") || 0);
+  const quizPct = Math.round((bestQuiz / 10) * 100);
+  const totalPct = Math.round((wordPct * 0.5) + (quizPct * 0.5));
+  bar.style.width = totalPct + "%";
+  txt.textContent = `${totalPct}% (كلمات: ${learned}/${list.length} • اختبار: ${bestQuiz}/10)`;
+}
+
+// === إضافة كلمة مباشرة إلى جدول «كلماتي» ===
+function addWordToBank(word, meaning, category) {
+  const list = getWordBank();
+  const exists = list.some((x) => x.word.toLowerCase() === word.toLowerCase());
+  if (exists) {
+    alert(`الكلمة "${word}" موجودة مسبقاً في جدول كلماتك.`);
+    return;
+  }
+  list.unshift({ word, meaning, category: category || "محادثة", learned: false });
+  saveWordBank(list);
+  renderWordBank();
+  updateGlobalProgress();
+  alert(`✅ تمت إضافة "${word}" إلى جدول كلماتك!`);
+}
+
+// تحديث عرض جدول بنك كلمات المحادثة لإضافة زر "+ لكلماتي"
+renderConvWords = function () {
+  const tbody = $("#cw-tbody");
+  if (!tbody) return;
+  const q = ($("#cw-search")?.value || "").trim().toLowerCase();
+  const cat = $("#cw-cat")?.value || "all";
+  const filtered = convWords.filter((item) => (cat === "all" || item.cat === cat) && (!q || item.word.toLowerCase().includes(q) || item.ar.includes(q)));
+  if ($("#cw-count")) $("#cw-count").textContent = filtered.length;
+  tbody.innerHTML = filtered.map((item) => {
+    const safeW = item.word.replace(/'/g, "\\'");
+    const safeEx = item.ex.replace(/'/g, "\\'");
+    const safeAr = item.ar.replace(/'/g, "\\'");
+    const safeCat = item.cat.replace(/'/g, "\\'");
+    return `
+      <tr>
+        <td dir="ltr"><strong>${item.word}</strong></td>
+        <td>${item.ar}</td>
+        <td>${item.pron}</td>
+        <td>${item.cat}</td>
+        <td dir="ltr" style="font-size:14px;">${item.ex}</td>
+        <td>
+          <button class="btn btn-outline" style="padding:4px 8px;font-size:13px;" onclick="speakText('${safeW}')">🔊 كلمة</button>
+          <button class="btn btn-outline" style="padding:4px 8px;font-size:13px;" onclick="speakText('${safeEx}')">جملة</button>
+          <button class="btn btn-primary" style="padding:4px 8px;font-size:13px;" onclick="addWordToBank('${safeW}', '${safeAr}', '${safeCat}')">+ لكلماتي</button>
+        </td>
+      </tr>`;
+  }).join("");
+};
+
+// ربط تحديث شريط التقدم عند تعديل جدول «كلماتي»
+const _origRenderWB = renderWordBank;
+renderWordBank = function () {
+  _origRenderWB();
+  updateGlobalProgress();
+};
+
+// === بطاقات المراجعة السريعة (Flashcards) ===
+let fcIndex = 0;
+let fcFlipped = false;
+
+function getFlashcardDeck() {
+  if (convWords && convWords.length) return convWords;
+  return [
+    { word: "Good morning", ar: "صباح الخير", pron: "غود مورنينغ", cat: "تحيات", ex: "Good morning, everyone." },
+    { word: "Thank you", ar: "شكراً لك", pron: "ثانك يو", cat: "تحيات", ex: "Thank you for your help." },
+    { word: "Water", ar: "ماء", pron: "ووتر", cat: "يومي", ex: "Drink plenty of water." }
+  ];
+}
+function renderFlashcard() {
+  const deck = getFlashcardDeck();
+  if (!deck.length || !$("#fc-main")) return;
+  const item = deck[fcIndex % deck.length];
+  $("#fc-counter").textContent = `${(fcIndex % deck.length) + 1} / ${deck.length}`;
+  if (!fcFlipped) {
+    $("#fc-face-label").textContent = "الوجه الأمامي (اضغط للتقليب)";
+    $("#fc-main").setAttribute("dir", "ltr");
+    $("#fc-main").textContent = item.word;
+    $("#fc-sub").textContent = `النطق التقريبي: ${item.pron}`;
+  } else {
+    $("#fc-face-label").textContent = "الترجمة والمثال";
+    $("#fc-main").setAttribute("dir", "rtl");
+    $("#fc-main").textContent = item.ar;
+    $("#fc-sub").innerHTML = `<span dir="ltr" style="display:block;font-weight:600;color:var(--navy);">${item.ex}</span>`;
+  }
+}
+function flipFlashcard() { fcFlipped = !fcFlipped; renderFlashcard(); }
+function nextFlashcard() { fcIndex = (fcIndex + 1) % getFlashcardDeck().length; fcFlipped = false; renderFlashcard(); }
+function prevFlashcard() { const len = getFlashcardDeck().length; fcIndex = (fcIndex - 1 + len) % len; fcFlipped = false; renderFlashcard(); }
+function speakCurrentFlashcard() { const item = getFlashcardDeck()[fcIndex % getFlashcardDeck().length]; speakText(fcFlipped ? item.ex : item.word); }
+function saveCurrentFlashcard() { const item = getFlashcardDeck()[fcIndex % getFlashcardDeck().length]; addWordToBank(item.word, item.ar, item.cat); }
+
+// === اختبار نهاية الوحدة (10 أسئلة) ===
+const UNIT_QUIZ = [
+  { q: "ما معنى كلمة (Excuse me)؟", options: ["شكراً لك", "عفواً / لو سمحت", "إلى اللقاء"], ans: 1 },
+  { q: "كيف يُنطق حرف C في كلمة (City)؟", options: ["س (s)", "ك (k)", "ش (sh)"], ans: 0 },
+  { q: "أي جملة صحيحة نحوياً؟", options: ["She are happy.", "She is happy.", "She am happy."], ans: 1 },
+  { q: "ما هو الجمع الشاذ لكلمة (Child)؟", options: ["Childs", "Children", "Childes"], ans: 1 },
+  { q: "ما هو الماضي من الفعل (Go)؟", options: ["Goed", "Gone", "Went"], ans: 2 },
+  { q: "أي أداة نستخدم قبل كلمة (Apple)؟", options: ["a", "an", "the"], ans: 1 },
+  { q: "ما معنى كلمة (Airport)؟", options: ["فندق", "مطار", "محطة"], ans: 1 },
+  { q: "حرف الجر الصحيح مع الساعة (___ 8 o'clock):", options: ["in", "on", "at"], ans: 2 },
+  { q: "ما معنى عبارة (Practice makes perfect)؟", options: ["الممارسة تصنع الإتقان", "لا وقت للعمل", "صباح الخير"], ans: 0 },
+  { q: "ما هو التصريف الثالث من الفعل (Write)؟", options: ["Wrote", "Written", "Writed"], ans: 1 }
+];
+let quizAnswers = {};
+
+function renderUnitQuiz() {
+  const listEl = $("#unit-quiz-list");
+  if (!listEl) return;
+  quizAnswers = {};
+  const best = localStorage.getItem("tm_best_quiz");
+  if ($("#best-quiz-score")) $("#best-quiz-score").textContent = best ? `${best} / 10` : "لم يُختبر بعد";
+  listEl.innerHTML = UNIT_QUIZ.map((item, qi) => `
+    <div class="quiz-item" id="uq-item-${qi}">
+      <p><strong>${qi + 1}. ${item.q}</strong></p>
+      ${item.options.map((opt, oi) => `<button class="quiz-opt" data-uq="${qi}" data-uo="${oi}" onclick="pickUnitQuizOpt(${qi}, ${oi}, this)">${opt}</button>`).join("")}
+    </div>`).join("");
+}
+
+function pickUnitQuizOpt(qi, oi, btn) {
+  quizAnswers[qi] = oi;
+  document.querySelectorAll(`[data-uq="${qi}"]`).forEach((b) => {
+    b.style.borderColor = "var(--border)";
+    b.style.background = "#fff";
+  });
+  btn.style.borderColor = "var(--primary)";
+  btn.style.background = "var(--accent-bg)";
+}
+
+function gradeUnitQuiz() {
+  let score = 0;
+  UNIT_QUIZ.forEach((item, qi) => {
+    const picked = quizAnswers[qi];
+    const buttons = document.querySelectorAll(`[data-uq="${qi}"]`);
+    buttons.forEach((b, oi) => {
+      b.classList.remove("correct", "wrong");
+      b.style.background = "";
+      b.style.borderColor = "";
+      if (oi === item.ans) b.classList.add("correct");
+      else if (oi === picked && picked !== item.ans) b.classList.add("wrong");
+    });
+    if (picked === item.ans) score++;
+  });
+  const prevBest = Number(localStorage.getItem("tm_best_quiz") || 0);
+  if (score > prevBest) localStorage.setItem("tm_best_quiz", String(score));
+  if ($("#best-quiz-score")) $("#best-quiz-score").textContent = `${Math.max(score, prevBest)} / 10`;
+  updateGlobalProgress();
+  alert(`🎯 نتيجتك في اختبار الوحدة: ${score} من 10!`);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(() => {
+    renderFlashcard();
+    renderUnitQuiz();
+    updateGlobalProgress();
+  }, 300);
+});

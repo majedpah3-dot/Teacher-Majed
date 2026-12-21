@@ -47,6 +47,15 @@
     <section class="unit-banner">
       <span class="badge" id="active-level-badge">المستوى A1 • الوحدة 1</span>
       <h2 id="unit-title">التحيات والحياة اليومية (Greetings & Daily Basics)</h2>
+      <div class="progress-wrap" aria-label="تقدم التعلم">
+        <div class="progress-meta">
+          <span>📊 تقدمك في المنصة:</span>
+          <strong id="global-progress-text">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="global-progress-bar" class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
     </section>
 
     <nav class="tabs">
@@ -60,6 +69,8 @@
       <button class="tab" data-tab="wordbank">📓 جدول حفظ الكلمات</button>
       <button class="tab" data-tab="listening">🎧 مختبر الاستماع</button>
       <button class="tab" data-tab="speaking">🎤 مختبر النطق</button>
+      <button class="tab" data-tab="flashcards">🃏 بطاقات المراجعة</button>
+      <button class="tab" data-tab="quiz">📝 اختبار الوحدة</button>
     </nav>
 
     <!-- 1. المستويات -->
@@ -241,6 +252,45 @@
         </table>
       </div>
     </section>
+      <!-- 11. بطاقات المراجعة السريعة (Flashcards) -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="section-intro">
+        <h3>بطاقات المراجعة السريعة (Flashcards)</h3>
+        <p>اضغط على البطاقة لتقليبها بين الكلمة الإنجليزية والمعنى والمثال الصوتي.</p>
+      </div>
+      <div class="flashcard-stage">
+        <div id="flashcard" class="flashcard card" onclick="flipFlashcard()">
+          <div id="fc-face-label" class="badge">الوجه الأمامي (اضغط للتقليب)</div>
+          <div id="fc-main" class="fc-main" dir="ltr">Hello</div>
+          <div id="fc-sub" class="fc-sub">اضغط على البطاقة لإظهار الترجمة والمثال</div>
+        </div>
+        <div class="btn-row" style="margin-top:16px;">
+          <button class="btn btn-outline" onclick="prevFlashcard()">← السابقة</button>
+          <button class="btn btn-primary" onclick="speakCurrentFlashcard()">🔊 استمع</button>
+          <button class="btn btn-secondary" onclick="saveCurrentFlashcard()">+ أضف لكلماتي</button>
+          <button class="btn btn-outline" onclick="nextFlashcard()">التالية →</button>
+        </div>
+        <p id="fc-counter" style="text-align:center;color:var(--muted);margin-top:10px;font-size:15px;">1 / 1</p>
+      </div>
+    </section>
+
+    <!-- 12. اختبار نهاية الوحدة -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="section-intro">
+        <h3>اختبار شامل للوحدة الأولى (10 أسئلة)</h3>
+        <p>اختبر مستواك في المفردات والقواعد والمحادثة، واحصل على نتيجتك فوراً.</p>
+      </div>
+      <div class="card">
+        <div id="unit-quiz-score" class="result-box" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <span>أفضل نتيجة لك: <strong id="best-quiz-score">لم يُختبر بعد</strong></span>
+          <button class="btn btn-outline" style="padding:6px 14px;font-size:14px;" onclick="renderUnitQuiz()">🔄 إعادة الاختبار</button>
+        </div>
+        <div id="unit-quiz-list" class="quiz"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="gradeUnitQuiz()">✅ تصحيح الاختبار وإظهار النتيجة</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -261,6 +311,7 @@
   <script src="app.js"></script>
 </body>
 </html>
+
 
 
 
