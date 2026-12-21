@@ -516,3 +516,99 @@ async function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+// === نافذة الشرح التفصيلي للقواعد ونطق الحروف ===
+let PRON_RULES = [];
+
+function openDetailModal(title, htmlContent) {
+  const modal = $("#detail-modal");
+  if (!modal) return;
+  $("#modal-title").textContent = title;
+  $("#modal-body").innerHTML = htmlContent;
+  modal.classList.remove("hidden");
+}
+
+function closeDetailModal() {
+  $("#detail-modal")?.classList.add("hidden");
+}
+
+function openGrammarDetail(index) {
+  const g = GRAMMAR[index];
+  if (!g) return;
+  const safeEx = String(g.ex).replace(/'/g, "\\'");
+  openDetailModal(g.title, `
+    <span class="badge">${g.level || "Grammar"}</span>
+    <p style="margin:12px 0;line-height:1.9;">${g.desc}</p>
+    <div class="case-box">
+      <strong>القاعدة:</strong>
+      <div dir="ltr" style="margin-top:6px;font-weight:700;color:var(--primary-dark);">${g.rule}</div>
+    </div>
+    <div class="case-box">
+      <strong>مثال تطبيقي:</strong>
+      <div dir="ltr" style="margin-top:6px;font-size:18px;font-weight:700;">${g.ex}</div>
+      ${g.exAr ? `<div style="color:var(--muted);margin-top:4px;">${g.exAr}</div>` : ""}
+      <button class="btn btn-primary" style="margin-top:10px;" onclick="speakText('${safeEx}')">🔊 استمع للمثال</button>
+    </div>
+  `);
+}
+
+function openPronRuleDetail(index) {
+  const r = PRON_RULES[index];
+  if (!r) return;
+  const casesHtml = (r.cases || []).map((c) => `
+    <div class="case-box">
+      <strong>${c.label}</strong>
+      <div style="margin-top:8px;">
+        ${(c.examples || []).map((ex) => {
+          const eng = ex.split(" (")[0].replace(/'/g, "\\'");
+          return `<button class="ex-chip" onclick="speakText('${eng}')">🔊 <span dir="ltr">${ex}</span></button>`;
+        }).join("")}
+      </div>
+    </div>`).join("");
+  openDetailModal(r.title, `
+    <p style="line-height:1.9;">${r.details}</p>
+    ${casesHtml}
+  `);
+}
+
+function renderPronRules() {
+  const el = $("#pron-rules-grid");
+  if (!el) return;
+  el.innerHTML = PRON_RULES.map((r, i) => `
+    <article class="card clickable-card" onclick="openPronRuleDetail(${i})">
+      <div class="grammar-title">${r.title}</div>
+      <p style="font-size:15px;color:var(--muted);margin-bottom:10px;">${r.short}</p>
+      <span class="btn btn-outline" style="display:inline-block;font-size:14px;padding:6px 14px;">افتح الشرح والأمثلة ←</span>
+    </article>`).join("");
+}
+
+// جعل بطاقات القواعد أيضاً قابلة للضغط
+const _origRenderGrammar = renderGrammar;
+renderGrammar = function () {
+  const el = $("#grammar-grid");
+  if (!el) return;
+  el.innerHTML = GRAMMAR.map((g, i) => `
+    <article class="card clickable-card" onclick="openGrammarDetail(${i})">
+      <div class="grammar-title">${g.title} ${g.level ? `<span class="badge" style="font-size:12px;">${g.level}</span>` : ""}</div>
+      <p style="font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:8px;">${g.desc}</p>
+      <div class="grammar-rule" dir="ltr">${g.rule}</div>
+      <div class="btn-row">
+        <span class="btn btn-outline" style="font-size:14px;padding:6px 14px;">اضغط لعرض الشرح والأمثلة ←</span>
+        <button class="btn btn-primary" onclick="event.stopPropagation();speakText('${String(g.ex).replace(/'/g, "\\'")}')">🔊 استمع</button>
+      </div>
+    </article>`).join("");
+};
+
+async function loadPronRules() {
+  try {
+    const r = await fetch("data/en/pronunciation-rules.json");
+    if (r.ok) {
+      PRON_RULES = await r.json();
+      renderPronRules();
+    }
+  } catch (e) { console.warn("pronunciation-rules.json:", e); }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadPronRules();
+});

@@ -78,6 +78,10 @@
         <p>اضغط على أي حرف أو زر «استمع» لسماع نطقه باللهجة الأمريكية أو البريطانية.</p>
       </div>
       <div id="alphabet-grid" class="alphabet-grid"></div>
+      <div class="section-intro" style="margin-top:26px;">
+        <h3>📌 قواعد نطق الحروف (اضغط على أي قاعدة للشرح والأمثلة)</h3>
+      </div>
+      <div id="pron-rules-grid" class="grid"></div>
     </section>
 
     <!-- 3. القاموس المرئي -->
@@ -243,8 +247,20 @@
     جميع الحقوق محفوظة © 2026 | تصميم وإعداد: <strong>المعلم ماجد (Teacher-Majed)</strong>
   </footer>
 
+    <!-- نافذة شرح القاعدة بالتفصيل -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" onclick="closeDetailModal()"></div>
+    <div class="modal-box card">
+      <div class="modal-header">
+        <h3 id="modal-title">عنوان القاعدة</h3>
+        <button class="btn btn-outline" style="padding:4px 12px;" onclick="closeDetailModal()">✕ إغلاق</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
+
 
 
