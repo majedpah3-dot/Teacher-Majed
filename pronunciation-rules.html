@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قواعد نطق الحروف (Phonics) | المعلم ماجد</title>
+  <style>
+    :root {
+      --bg: #fff6f3;
+      --card: #ffffff;
+      --primary: #e07a5f;
+      --primary-dark: #c45b40;
+      --navy: #2b2d42;
+      --muted: #5c6370;
+      --border: #f2d5cc;
+      --soft: #fdece6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--navy); line-height: 1.7; padding-bottom: 48px; }
+    header {
+      background: linear-gradient(135deg, #fdece6 0%, #fff6f3 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 22px; color: var(--navy); }
+    .brand p { font-size: 14px; color: var(--muted); }
+    .back-btn {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: .2s;
+    }
+    .back-btn:hover { background: var(--primary); color: #fff; }
+    main { max-width: 1120px; margin: 24px auto 0; padding: 0 16px; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--navy);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(224, 122, 95, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .badge {
+      align-self: flex-start;
+      background: var(--soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card h2 { font-size: 19px; color: var(--navy); }
+    .card p { font-size: 15px; color: var(--muted); }
+    .rule-box {
+      background: #fff9f7;
+      border-right: 4px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      direction: ltr;
+      text-align: left;
+    }
+    .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .ex-btn {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      direction: ltr;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: .15s;
+    }
+    .ex-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🔤 قواعد نطق الحروف الإنجليزية (Phonics)</h1>
+        <p>منصة المعلم ماجد — اضغط على أي كلمة للاستماع إلى نطقها الصحيح</p>
+      </div>
+      <a class="back-btn" href="index.html">← العودة للمنصة الرئيسية</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="cards-grid"></div>
+  </main>
+
+  <script>
+    const RULES = [
+      { cat: "حروف متغيرة", title: "حرف C (س أم ك؟)", desc: "يُنطق (س) إذا جاء بعده e أو i أو y. ويُنطق (ك) مع باقي الحروف أو في آخر الكلمة.", formula: "C + (e, i, y) = /s/ | Other = /k/", examples: ["City", "Center", "Cycle", "Cat", "Cold", "Music"] },
+      { cat: "حروف متغيرة", title: "حرف G (ج أم ق؟)", desc: "يُنطق غالباً (ج) إذا جاء بعده e أو i أو y. ويُنطق (ق/غ) مع باقي الحروف.", formula: "G + (e, i, y) = /dʒ/ | Other = /g/", examples: ["Gym", "Giant", "Page", "Go", "Game", "Big"] },
+      { cat: "حروف متغيرة", title: "حرف S (س أم ز؟)", desc: "يُنطق (س) في أول الكلمة وبجانب الحروف الساكنة، وغالباً (ز) بين حرفين متحركين.", formula: "Start = /s/ | Between vowels = /z/", examples: ["Sun", "Street", "Music", "Is", "Rose"] },
+      { cat: "حروف متغيرة", title: "حرف Y (ي أم أي/إي؟)", desc: "في أول الكلمة يُنطق (ي)، وفي وسط أو آخر الكلمة يعمل كحرف علة (أي أو إي).", formula: "Start = /j/ | End = /aɪ/ or /iː/", examples: ["Yes", "Yellow", "Sky", "Fly", "Happy"] },
+
+      { cat: "حروف مركبة", title: "SH • CH • PH", desc: "حرفان يعطيان صوتاً واحداً: SH يُنطق (ش)، CH يُنطق (تش)، و PH يُنطق (ف).", formula: "SH=/ʃ/ • CH=/tʃ/ • PH=/f/", examples: ["She", "Shop", "Chair", "Teacher", "Phone", "Photo"] },
+      { cat: "حروف مركبة", title: "حرفا TH (ث أم ذ؟)", desc: "له صوتان: صوت مهموس (ث) بدون اهتزاز، وصوت مجهور (ذ) مع اهتزاز الحبال الصوتية.", formula: "TH = /θ/ (ث) or /ð/ (ذ)", examples: ["Think", "Three", "Thank", "This", "That", "They"] },
+      { cat: "حروف مركبة", title: "CK • TION • SION", desc: "CK يُنطق (ك)، و TION تُنطق دائماً (شِن)، و SION تُنطق (جِن أو شِن).", formula: "CK=/k/ • TION=/ʃən/ • SION=/ʒən/", examples: ["Back", "Clock", "Action", "Station", "Decision", "Television"] },
+      { cat: "حروف مركبة", title: "QU • NG • X", desc: "QU تُنطق (كْو)، NG صوت أنفي من آخر الحلق، و X غالباً (كس) وأحياناً (قز).", formula: "QU=/kw/ • NG=/ŋ/ • X=/ks/ or /gz/", examples: ["Queen", "Quick", "Ring", "Song", "Box", "Exam"] },
+
+      { cat: "حروف صامتة", title: "K قبل N • W قبل R", desc: "في أول الكلمة: يسكت حرف K إذا جاء بعده N، ويسكت حرف W إذا جاء بعده R.", formula: "KN = /n/ | WR = /r/", examples: ["Know", "Knife", "Knee", "Write", "Wrong", "Wrist"] },
+      { cat: "حروف صامتة", title: "B بعد M • حرف L الصامت", desc: "يسكت حرف B غالباً إذا جاء بعد M في آخر الكلمة، ويسكت حرف L في كلمات شائعة.", formula: "MB = /m/ | ALK/ALF = Silent L", examples: ["Lamb", "Climb", "Thumb", "Walk", "Talk", "Half"] },
+      { cat: "حروف صامتة", title: "حرف E السحرية (Magic E)", desc: "لا تُنطق في آخر الكلمة، لكنها تجعل حرف العلة الذي قبلها يُنطق طويلاً باسمه.", formula: "CVC + e = Long Vowel", examples: ["Cap", "Cape", "Sit", "Site", "Hop", "Hope"] },
+
+      { cat: "حروف العلة", title: "العلة القصيرة (Short Vowels)", desc: "عندما يأتي حرف العلة (a, e, i, o, u) وحيداً بين حرفين ساكنين يُنطق قصيراً وسريعاً.", formula: "C + V + C = Short Sound", examples: ["Cat", "Bed", "Sit", "Hot", "Cup"] },
+      { cat: "حروف العلة", title: "العلة الطويلة (Long Vowels)", desc: "عند اجتماع حرفي علة معاً، يُنطق الأول باسمه ويسكت الثاني غالباً.", formula: "AI • EE • OA = Long First Vowel", examples: ["Rain", "Train", "Meet", "See", "Boat", "Coat"] },
+      { cat: "حروف العلة", title: "OO و EA", desc: "OO لها نطق طويل ونطق قصير. و EA غالباً طويلة وأحياناً قصيرة (فتحة/كسرة).", formula: "OO = /uː/ or /ʊ/ • EA = /iː/ or /e/", examples: ["Moon", "Food", "Book", "Good", "Eat", "Bread"] },
+      { cat: "حروف العلة", title: "حروف العلة مع R", desc: "يتغير صوت حرف العلة تماماً إذا تبعه حرف R؛ لاحظ أن ER و IR و UR تعطي نفس الصوت تقريباً.", formula: "AR • OR • ER / IR / UR", examples: ["Car", "Star", "Door", "Morning", "Her", "Bird", "Turn"] },
+      { cat: "حروف العلة", title: "صوت الشوا (Schwa /ə/)", desc: "أشهر صوت بالإنجليزية: أي حرف علة في مقطع غير مشدد يُنطق خفيفاً وسريعاً مثل (أ) خاطفة.", formula: "Unstressed vowel = /ə/", examples: ["About", "Banana", "Doctor", "Teacher", "Sofa"] },
+
+      { cat: "نهايات الكلمات", title: "نطق نهاية -ed (الماضي)", desc: "تُنطق (ت) بعد المهموس، و(د) بعد المجهور، و(إد) فقط بعد صوت t أو d.", formula: "-ed = /t/ • /d/ • /ɪd/", examples: ["Worked", "Washed", "Played", "Opened", "Wanted", "Needed"] },
+      { cat: "نهايات الكلمات", title: "نطق نهاية -s / -es", desc: "تُنطق (س) بعد المهموس، و(ز) بعد المجهور، و(إز) بعد الأصوات الصفيرية.", formula: "-s/-es = /s/ • /z/ • /ɪz/", examples: ["Books", "Cats", "Dogs", "Plays", "Watches", "Boxes"] },
+      { cat: "نهايات الكلمات", title: "تركيب GH", desc: "صامتة في أغلب الكلمات (وسط أو آخر الكلمة)، وأحياناً تُنطق (ف) في آخر الكلمة.", formula: "GH = Silent or /f/", examples: ["Light", "Night", "High", "Laugh", "Enough", "Cough"] },
+
+      { cat: "كلمات شاذة", title: "كلمات تُحفظ بالسماع", desc: "بعض الكلمات الشائعة لا تتبع قواعد النطق وتُحفظ مباشرة بالتكرار والسماع.", formula: "Sight Words (No strict rule)", examples: ["Said", "One", "Two", "Come", "Have", "Friend"] }
+    ];
+
+    const categories = ["الكل", ...new Set(RULES.map(r => r.cat))];
+    let activeCat = "الكل";
+
+    function speak(word) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = "en-US";
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderFilters() {
+      const el = document.getElementById("filters");
+      el.innerHTML = categories.map(c => `
+        <button class="filter-btn ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>
+      `).join("");
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      renderFilters();
+      renderCards();
+    }
+
+    function renderCards() {
+      const list = activeCat === "الكل" ? RULES : RULES.filter(r => r.cat === activeCat);
+      document.getElementById("cards-grid").innerHTML = list.map(r => `
+        <article class="card">
+          <span class="badge">${r.cat}</span>
+          <h2>${r.title}</h2>
+          <p>${r.desc}</p>
+          <div class="rule-box">${r.formula}</div>
+          <div class="examples">
+            ${r.examples.map(ex => `<button class="ex-btn" onclick="speak('${ex}')">🔊 ${ex}</button>`).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    renderFilters();
+    renderCards();
+  </script>
+</body>
+</html>
