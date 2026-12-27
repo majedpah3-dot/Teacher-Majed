@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك الكلمات (966 كلمة) | المعلم ماجد</title>
+  <style>
+    :root {
+      --bg: #fff6f3;
+      --card: #ffffff;
+      --text: #2b2d42;
+      --muted: #5c6370;
+      --primary: #e07a5f;
+      --primary-dark: #c45b40;
+      --border: #f2d5cc;
+      --soft: #fdece6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.65; padding-bottom: 70px; }
+    header {
+      background: var(--soft);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 21px; color: var(--text); }
+    .brand p { font-size: 13px; color: var(--muted); }
+    .back-btn {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .2s;
+    }
+    .back-btn:hover { background: var(--primary); color: #fff; }
+    main { max-width: 1180px; margin: 22px auto 0; padding: 0 16px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 16px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .15s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .status { font-size: 14px; color: var(--muted); margin-bottom: 14px; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      transition: transform .15s;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .level-badge {
+      background: var(--soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .word-id { font-size: 12px; color: var(--muted); }
+    .word-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .word-en { font-size: 22px; font-weight: 800; color: var(--text); direction: ltr; }
+    .speak-btn {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      border-radius: 10px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .15s;
+    }
+    .speak-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .word-ar { font-size: 17px; font-weight: 700; color: var(--primary-dark); }
+    .word-pron { font-size: 13px; color: var(--muted); }
+    .ex-box {
+      margin-top: 4px;
+      background: var(--bg);
+      border-right: 3px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    .ex-en {
+      direction: ltr;
+      text-align: left;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .ex-ar { color: var(--muted); margin-top: 3px; font-size: 13px; }
+    .more-wrap { text-align: center; margin-top: 24px; }
+    .more-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .more-btn:hover { background: var(--primary-dark); }
+    .empty { text-align: center; padding: 40px 16px; color: var(--muted); font-size: 16px; grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>📚 بنك الكلمات التفاعلي (966 كلمة)</h1>
+        <p>منصة المعلم ماجد — ابحث، صفِّ حسب المستوى، واستمع للنطق الصحيح بالصوت الأنثوي</p>
+      </div>
+      <a class="back-btn" href="index.html">← العودة للمنصة الرئيسية</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <input id="search" class="search-box" type="search" placeholder="ابحث بكلمة إنجليزية أو معنى عربي أو نطق..." />
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="status" id="status">جاري تحميل الدفعات العشر...</div>
+    <div class="grid" id="grid"></div>
+    <div class="more-wrap" id="more-wrap" style="display:none;">
+      <button class="more-btn" id="more-btn">عرض المزيد من الكلمات</button>
+    </div>
+  </main>
+
+  <script src="assets/theme.js"></script>
+  <script>
+    const LEVELS = ["الكل", "A1", "A2", "B1", "B2", "C1"];
+    let ALL_WORDS = [];
+    let activeLevel = "الكل";
+    let searchTerm = "";
+    let visibleCount = 60;
+
+    function speakText(text) {
+      if (typeof window.tmSpeak === "function") {
+        window.tmSpeak(text, "en-US");
+        return;
+      }
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function renderFilters() {
+      document.getElementById("filters").innerHTML = LEVELS.map(lv => `
+        <button class="filter-btn ${lv === activeLevel ? "active" : ""}" onclick="setLevel('${lv}')">${lv}</button>
+      `).join("");
+    }
+
+    function setLevel(lv) {
+      activeLevel = lv;
+      visibleCount = 60;
+      renderFilters();
+      renderCards();
+    }
+
+    function getFiltered() {
+      const q = searchTerm.trim().toLowerCase();
+      return ALL_WORDS.filter(item => {
+        const matchLv = activeLevel === "الكل" || item.level === activeLevel;
+        if (!matchLv) return false;
+        if (!q) return true;
+        return (
+          String(item.word || "").toLowerCase().includes(q) ||
+          String(item.ar || "").toLowerCase().includes(q) ||
+          String(item.pron || "").toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderCards() {
+      const filtered = getFiltered();
+      const slice = filtered.slice(0, visibleCount);
+      document.getElementById("status").textContent =
+        `عرض ${slice.length} من أصل ${filtered.length} كلمة مطابقة (الإجمالي المحمّل: ${ALL_WORDS.length} كلمة)`;
+
+      const grid = document.getElementById("grid");
+      if (!slice.length) {
+        grid.innerHTML = `<div class="empty">لا توجد كلمات مطابقة للبحث الحالي.</div>`;
+        document.getElementById("more-wrap").style.display = "none";
+        return;
+      }
+
+      grid.innerHTML = slice.map(w => `
+        <article class="card">
+          <div class="card-top">
+            <span class="level-badge">${w.level || "A1"}</span>
+            <span class="word-id">#${w.id}</span>
+          </div>
+          <div class="word-row">
+            <div class="word-en">${w.word}</div>
+            <button class="speak-btn" onclick="speakText('${escapeAttr(w.word)}')">🔊 استمع</button>
+          </div>
+          <div class="word-ar">${w.ar}</div>
+          <div class="word-pron">النطق: ${w.pron || ""}</div>
+          <div class="ex-box">
+            <div class="ex-en">
+              <span>${w.ex || ""}</span>
+              <button class="speak-btn" style="padding:2px 7px;font-size:12px;" onclick="speakText('${escapeAttr(w.ex)}')">🔊</button>
+            </div>
+            <div class="ex-ar">${w.exAr || ""}</div>
+          </div>
+        </article>
+      `).join("");
+
+      const moreWrap = document.getElementById("more-wrap");
+      moreWrap.style.display = filtered.length > visibleCount ? "block" : "none";
+    }
+
+    async function loadAllBatches() {
+      const requests = [];
+      for (let i = 1; i <= 10; i++) {
+        requests.push(
+          fetch(`data/en/words-batch-${i}.json`)
+            .then(r => r.ok ? r.json() : [])
+            .catch(() => [])
+        );
+      }
+      const results = await Promise.all(requests);
+      ALL_WORDS = results.flat().sort((a, b) => (a.id || 0) - (b.id || 0));
+      renderFilters();
+      renderCards();
+    }
+
+    document.getElementById("search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      visibleCount = 60;
+      renderCards();
+    });
+
+    document.getElementById("more-btn").addEventListener("click", () => {
+      visibleCount += 60;
+      renderCards();
+    });
+
+    loadAllBatches();
+  </script>
+</body>
+</html>
