@@ -1,0 +1,298 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المحادثة اليومية | المعلم ماجد</title>
+  <style>
+    :root {
+      --bg: #fff6f3;
+      --card: #ffffff;
+      --text: #2b2d42;
+      --muted: #5c6370;
+      --primary: #e07a5f;
+      --primary-dark: #c45b40;
+      --border: #f2d5cc;
+      --soft: #fdece6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; padding-bottom: 80px; }
+
+    header {
+      background: var(--soft);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 22px; color: var(--text); }
+    .brand p { font-size: 14px; color: var(--muted); }
+    .back-btn {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: .2s;
+    }
+    .back-btn:hover { background: var(--primary); color: #fff; }
+
+    main { max-width: 1120px; margin: 22px auto 0; padding: 0 16px; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .count-pill {
+      background: var(--soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .badge {
+      align-self: flex-start;
+      background: var(--soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .word-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .en-word {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      direction: ltr;
+    }
+    .speak-btn {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .15s;
+      white-space: nowrap;
+    }
+    .speak-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .ar-meaning { font-size: 16px; font-weight: 700; color: var(--primary-dark); }
+    .pron { font-size: 13.5px; color: var(--muted); }
+    .ex-box {
+      background: var(--soft);
+      border-right: 4px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ex-text {
+      direction: ltr;
+      text-align: left;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .ex-btn {
+      align-self: flex-end;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ex-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>💬 المحادثة اليومية والعبارات الشائعة</h1>
+        <p>منصة المعلم ماجد — استمع للعبارة والمثال بصوت واضح وتدرّب على النطق</p>
+      </div>
+      <a class="back-btn" href="index.html">← العودة للمنصة الرئيسية</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="controls">
+      <input type="search" id="searchInput" class="search-input" placeholder="ابحث بالإنجليزي أو العربي..." />
+      <span class="count-pill" id="countPill">0 عبارة</span>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="cardsGrid"></div>
+  </main>
+
+  <script>
+    let allItems = [];
+    let activeCat = "الكل";
+    let searchTerm = "";
+
+    function safeSpeak(text) {
+      if (window.tmSpeak) {
+        window.tmSpeak(text);
+      } else if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function renderFilters() {
+      const cats = ["الكل", ...new Set(allItems.map(i => i.cat).filter(Boolean))];
+      document.getElementById("filters").innerHTML = cats.map(c =>
+        `<button class="filter-btn ${c === activeCat ? "active" : ""}" onclick="setCat('${escapeAttr(c)}')">${c}</button>`
+      ).join("");
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      renderFilters();
+      renderCards();
+    }
+
+    function renderCards() {
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = allItems.filter(item => {
+        const matchCat = activeCat === "الكل" || item.cat === activeCat;
+        const matchQ = !q ||
+          (item.word || "").toLowerCase().includes(q) ||
+          (item.ar || "").toLowerCase().includes(q) ||
+          (item.ex || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById("countPill").textContent = `${filtered.length} عبارة`;
+
+      const grid = document.getElementById("cardsGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--muted);font-weight:600;">لا توجد نتائج مطابقة.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="card">
+          ${item.cat ? `<span class="badge">${item.cat}</span>` : ""}
+          <div class="word-row">
+            <span class="en-word">${item.word}</span>
+            <button class="speak-btn" onclick="safeSpeak('${escapeAttr(item.word)}')">🔊 استماع</button>
+          </div>
+          <div class="ar-meaning">${item.ar}</div>
+          ${item.pron ? `<div class="pron">النطق التقريبي: ${item.pron}</div>` : ""}
+          ${item.ex ? `
+            <div class="ex-box">
+              <div class="ex-text">${item.ex}</div>
+              <button class="ex-btn" onclick="safeSpeak('${escapeAttr(item.ex)}')">🔊 استمع للمثال</button>
+            </div>
+          ` : ""}
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderCards();
+    });
+
+    fetch("data/en/conversation-words.json")
+      .then(r => r.json())
+      .then(data => {
+        allItems = Array.isArray(data) ? data : [];
+        renderFilters();
+        renderCards();
+      })
+      .catch(() => {
+        document.getElementById("cardsGrid").innerHTML = `<p style="color:var(--primary-dark);font-weight:700;">تعذر تحميل ملف data/en/conversation-words.json</p>`;
+      });
+  </script>
+  <script src="assets/theme.js"></script>
+</body>
+</html>

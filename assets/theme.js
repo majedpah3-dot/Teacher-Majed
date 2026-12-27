@@ -29,7 +29,9 @@
     if (document.getElementById("tm-theme-bar")) return;
     const bar = document.createElement("div");
     bar.id = "tm-theme-bar";
-    bar.style.cssText = "position:fixed;bottom:16px;left:16px;z-index:9999;display:flex;align-items:center;gap:6px;background:var(--card,#fff);border:1px solid var(--border,#ddd);padding:6px 10px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,0.12);font-family:inherit;";
+    bar.style.cssText = "position:fixed;bottom:16px;left:16px;z-index:9999;display:flex;align-items:center;gap:8px;background:var(--card,#fff);border:1px solid var(--border,#ddd);padding:6px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,0.12);font-family:inherit;";
+
+    // قائمة اختيار الثيم
     const select = document.createElement("select");
     select.id = "tm-theme-select";
     select.setAttribute("aria-label", "اختيار الثيم");
@@ -43,21 +45,53 @@
     const saved = localStorage.getItem("tm_theme") || "peach";
     select.value = THEMES[saved] ? saved : "peach";
     select.addEventListener("change", () => applyTheme(select.value));
+
+    // فاصل بسيط
+    const divider = document.createElement("span");
+    divider.style.cssText = "width:1px;height:16px;background:var(--border,#ddd);";
+
+    // قائمة اختيار اللهجة (US / UK)
+    const accentSelect = document.createElement("select");
+    accentSelect.id = "tm-accent-select";
+    accentSelect.setAttribute("aria-label", "اختيار اللهجة");
+    accentSelect.style.cssText = "border:none;background:transparent;color:var(--text,#222);font-size:13px;font-weight:600;cursor:pointer;outline:none;font-family:inherit;";
+    [
+      { value: "en-US", label: "🇺🇸 أمريكي" },
+      { value: "en-GB", label: "🇬🇧 بريطاني" }
+    ].forEach(a => {
+      const opt = document.createElement("option");
+      opt.value = a.value;
+      opt.textContent = a.label;
+      accentSelect.appendChild(opt);
+    });
+    const savedAccent = localStorage.getItem("tm_accent") || "en-US";
+    accentSelect.value = (savedAccent === "en-GB") ? "en-GB" : "en-US";
+    accentSelect.addEventListener("change", () => {
+      localStorage.setItem("tm_accent", accentSelect.value);
+    });
+
     bar.appendChild(select);
+    bar.appendChild(divider);
+    bar.appendChild(accentSelect);
     document.body.appendChild(bar);
     applyTheme(select.value);
   }
 
-  // دالة مساعدة لاختيار صوت أنثوي واضح للنطق الإنجليزي
-  window.tmSpeak = function (text, lang = "en-US") {
+  // دالة مساعدة لاختيار صوت أنثوي واضح حسب اللهجة المختارة
+  window.tmSpeak = function (text, lang) {
     if (!("speechSynthesis" in window)) return;
+    const targetLang = lang || localStorage.getItem("tm_accent") || "en-US";
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang;
+    u.lang = targetLang;
     u.rate = 0.9;
     const voices = window.speechSynthesis.getVoices();
-    const female = voices.find(v => v.lang.startsWith("en") && /female|zira|samantha|aria|jenny|ava|susan|hazel/i.test(v.name));
-    if (female) u.voice = female;
+    const femaleRegex = /female|zira|samantha|aria|jenny|ava|susan|hazel|libby|sonia|serena|kate/i;
+    const voice =
+      voices.find(v => v.lang === targetLang && femaleRegex.test(v.name)) ||
+      voices.find(v => v.lang.startsWith(targetLang.split("-")[0]) && femaleRegex.test(v.name)) ||
+      voices.find(v => v.lang === targetLang);
+    if (voice) u.voice = voice;
     window.speechSynthesis.speak(u);
   };
 
