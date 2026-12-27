@@ -288,10 +288,16 @@
     }
 
     async function loadAllBatches() {
-      const requests = [];
-      for (let i = 1; i <= 10; i++) {
-        requests.push(
-          fetch(`data/en/words-batch-${i}.json`)
+      try {
+        const res = await fetch("data/en/words-all.json");
+        const data = res.ok ? await res.json() : [];
+        ALL_WORDS = Array.isArray(data) ? data.sort((a, b) => (a.id || 0) - (b.id || 0)) : [];
+      } catch (e) {
+        ALL_WORDS = [];
+      }
+      renderFilters();
+      renderCards();
+    }.json`)
             .then(r => r.ok ? r.json() : [])
             .catch(() => [])
         );
@@ -317,3 +323,4 @@
   </script>
 </body>
 </html>
+
