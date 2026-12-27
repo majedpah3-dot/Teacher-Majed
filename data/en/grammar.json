@@ -430,5 +430,125 @@
         "rule":  "What (a/an) + Adj + Noun! | How + Adj!",
         "ex":  "What a great idea! How easy it is!",
         "exAr":  "يا لها من فكرة رائعة! كم هي سهلة!"
+    },
+    {
+        "title":  "الماضي التام المستمر (Past Perfect Continuous)",
+        "level":  "B2",
+        "desc":  "يركّز على مدة استمرار فعل كان يحدث في الماضي قبل وقوع فعل آخر أو نقطة زمنية في الماضي.",
+        "rule":  "had + been + Verb-ing",
+        "ex":  "They had been driving for hours before they stopped.",
+        "exAr":  "كانوا يقودون لساعات قبل أن يتوقفوا."
+    },
+    {
+        "title":  "المستقبل المستمر (Future Continuous)",
+        "level":  "B2",
+        "desc":  "يصف فعلاً سيكون مستمراً في الحدوث في وقت محدد في المستقبل.",
+        "rule":  "will + be + Verb-ing",
+        "ex":  "This time tomorrow, I will be flying to London.",
+        "exAr":  "في مثل هذا الوقت غداً، سأكون مسافراً جواً إلى لندن."
+    },
+    {
+        "title":  "المستقبل التام (Future Perfect)",
+        "level":  "B2",
+        "desc":  "يُستخدم للتعبير عن فعل سيكون قد اكتمل وانتهى قبل وقت معين في المستقبل.",
+        "rule":  "will + have + V3",
+        "ex":  "By next month, I will have finished this course.",
+        "exAr":  "بحلول الشهر القادم، سأكون قد أنهيت هذه الدورة."
+    },
+    {
+        "title":  "المستقبل التام المستمر (Future Perfect Continuous)",
+        "level":  "B2",
+        "desc":  "يوضح مدة استمرار فعل سيستمر حتى نقطة زمنية معينة في المستقبل.",
+        "rule":  "will + have + been + Verb-ing",
+        "ex":  "By 2027, she will have been teaching for ten years.",
+        "exAr":  "بحلول عام 2027، ستكون قد درّست لمدة عشر سنوات."
+    },
+    {
+        "title":  "أفعال الاستنتاج في الماضي (Modals of Deduction)",
+        "level":  "B2",
+        "desc":  "نستخدم must have للاستنتاج شبه المؤكد، و might have للاحتمال، و can\u0027t have لاستحالة حدوث الشيء في الماضي.",
+        "rule":  "must / might / can\u0027t + have + V3",
+        "ex":  "He isn\u0027t here; he must have left early.",
+        "exAr":  "هو ليس هنا؛ لا بد أنه غادر مبكراً."
+    },
+    {
+        "title":  "النصيحة القوية (had better \u0026 ought to)",
+        "level":  "B2",
+        "desc":  "ought to تشبه should (للنصيحة والواجب)، بينما had better أقوى وتعني (من الأفضل أن تفعل ذلك وإلا ستكون هناك نتيجة سلبية).",
+        "rule":  "had better / ought to + Base Verb",
+        "ex":  "You had better hurry or you will miss the train.",
+        "exAr":  "من الأفضل أن تسرع وإلا سيفوتك القطار."
+    },
+    {
+        "title":  "الأفعال المتعدية واللازمة (Transitive \u0026 Intransitive)",
+        "level":  "B2",
+        "desc":  "الفعل المتعدي يحتاج إلى مفعول به ليكتمل معناه (مثل buy a car)، أما الفعل اللازم فلا يحتاج مفعولاً به (مثل sleep, arrive).",
+        "rule":  "Transitive + Object | Intransitive (No Object)",
+        "ex":  "She bought a book. The baby slept.",
+        "exAr":  "اشترت كتاباً. نام الرضيع."
+    },
+    {
+        "title":  "أفعال الحالة وأفعال الحركة (Stative vs Dynamic)",
+        "level":  "B2",
+        "desc":  "أفعال الحالة تصف المشاعر أو المعرفة أو الملكية (مثل know, love, own) ولا تُستخدم غالباً في صيغة الاستمرار (ing).",
+        "rule":  "Stative: know, want, believe (لا تأخذ ing غالباً)",
+        "ex":  "I know the answer now. (Not: I am knowing)",
+        "exAr":  "أنا أعرف الإجابة الآن."
+    },
+    {
+        "title":  "الأفعال السببية (Causative Verbs)",
+        "level":  "B2",
+        "desc":  "نستخدم have/get something done عندما ندع شخصاً آخر ينجز لنا عملاً (مثل إصلاح السيارة)، و make للإجبار، و let للسماح.",
+        "rule":  "have / get + Object + V3 | make / let + Obj + Base V",
+        "ex":  "I had my car repaired yesterday.",
+        "exAr":  "أصلحت سيارتي (عند الميكانيكي) أمس."
+    },
+    {
+        "title":  "الأسئلة غير المباشرة (Indirect Questions)",
+        "level":  "B2",
+        "desc":  "طريقة أكثر تهذيباً لطرح الأسئلة؛ نبدأ بعبارة تمهيدية ثم نضع الجملة بترتيب خبري (فاعل ثم فعل) وليس بترتيب سؤال.",
+        "rule":  "Could you tell me + Wh-word + Subject + Verb?",
+        "ex":  "Could you tell me where the station is?",
+        "exAr":  "هل يمكنك إخباري أين تقع المحطة؟"
+    },
+    {
+        "title":  "ترتيب الصفات (Order of Adjectives)",
+        "level":  "B2",
+        "desc":  "عند وصف اسم بأكثر من صفة نتبع الترتيب الشائع: الرأي، الحجم، العمر، الشكل، اللون، الأصل، المادة.",
+        "rule":  "Opinion → Size → Age → Shape → Color → Origin → Material",
+        "ex":  "She bought a lovely small new white bag.",
+        "exAr":  "اشترت حقيبة بيضاء جديدة صغيرة وجميلة."
+    },
+    {
+        "title":  "التأكيد والنتيجة (so ... that \u0026 such ... that)",
+        "level":  "B2",
+        "desc":  "نستخدم so قبل الصفة أو الظرف وحدها، و such قبل (a/an + صفة + اسم) لإظهار درجة شديدة أدت لنتيجة معينة.",
+        "rule":  "so + Adj + that | such (a/an) + Adj + Noun + that",
+        "ex":  "It was so cold that we stayed inside.",
+        "exAr":  "كان الجو بارداً لدرجة أننا بقينا في الداخل."
+    },
+    {
+        "title":  "الشرطية الثالثة (Third Conditional)",
+        "level":  "B2",
+        "desc":  "تُستخدم للحديث عن مواقف ماضية لم تحدث (للندم أو تخيل نتيجة مختلفة في الماضي).",
+        "rule":  "If + had + V3, would have + V3",
+        "ex":  "If I had studied harder, I would have passed.",
+        "exAr":  "لو كنت درست بجد أكبر، لكنت نجحت."
+    },
+    {
+        "title":  "التمني والندم (Wish \u0026 If Only)",
+        "level":  "B2",
+        "desc":  "نستخدم ماضياً بسيطاً بعد wish لتمني تغيير الحاضر، وماضياً تاماً (had + V3) للندم على الماضي.",
+        "rule":  "Present: wish + Past | Past regret: wish + had + V3",
+        "ex":  "I wish I had saved more money.",
+        "exAr":  "أتمنى لو أنني وفّرت مالاً أكثر."
+    },
+    {
+        "title":  "جمل الوصل المحددة وغير المحددة",
+        "level":  "B2",
+        "desc":  "المحددة تعطي معلومة أساسية لا تُحذف (بدون فواصل). غير المحددة تعطي معلومة إضافية وتُحاط بفواصل ولا نستخدم فيها that.",
+        "rule":  "Non-defining: , who / which ... , (بدون that)",
+        "ex":  "Riyadh, which is the capital, is very modern.",
+        "exAr":  "الرياض، التي هي العاصمة، حديثة جداً."
     }
 ]
