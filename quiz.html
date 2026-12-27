@@ -1,0 +1,425 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الاختبارات التفاعلية | المعلم ماجد</title>
+  <style>
+    :root {
+      --bg: #fff6f3;
+      --card: #ffffff;
+      --text: #2b2d42;
+      --muted: #5c6370;
+      --primary: #e07a5f;
+      --primary-dark: #c45b40;
+      --border: #f2d5cc;
+      --soft: #fdece6;
+      --ok: #10b981;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; padding-bottom: 70px; }
+    header {
+      background: var(--soft);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 21px; color: var(--text); }
+    .brand p { font-size: 13px; color: var(--muted); }
+    .back-btn {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .2s;
+    }
+    .back-btn:hover { background: var(--primary); color: #fff; }
+    main { max-width: 900px; margin: 24px auto 0; padding: 0 16px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      margin-bottom: 18px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn, .lv-btn, .action-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .15s;
+    }
+    .tab-btn.active, .lv-btn.active, .tab-btn:hover, .lv-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .score-pill {
+      background: var(--soft);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .q-title { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .q-sub { font-size: 15px; color: var(--muted); margin-bottom: 14px; }
+    .q-en {
+      direction: ltr;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      padding: 18px 14px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .speak-btn {
+      background: var(--card);
+      border: 1px solid var(--primary);
+      color: var(--primary-dark);
+      border-radius: 10px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .speak-btn:hover { background: var(--primary); color: #fff; }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .opt-btn {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .15s;
+      text-align: center;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .opt-btn.correct { background: rgba(16, 185, 129, 0.16); border-color: var(--ok); color: var(--text); }
+    .opt-btn.wrong { background: rgba(239, 68, 68, 0.16); border-color: var(--bad); color: var(--text); }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      display: none;
+    }
+    .feedback.ok { display: block; background: rgba(16, 185, 129, 0.14); border-right: 4px solid var(--ok); }
+    .feedback.bad { display: block; background: rgba(239, 68, 68, 0.14); border-right: 4px solid var(--bad); }
+    .action-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      padding: 10px 24px;
+      font-size: 15px;
+    }
+    .action-btn.primary:hover { background: var(--primary-dark); }
+    .center { text-align: center; }
+    .result-score { font-size: 44px; font-weight: 900; color: var(--primary-dark); margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🎯 الاختبارات التفاعلية السريعة</h1>
+        <p>منصة المعلم ماجد — اختبر نفسك في الكلمات والقواعد والنطق (10 أسئلة لكل جولة)</p>
+      </div>
+      <a class="back-btn" href="index.html">← العودة للمنصة الرئيسية</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="setup-panel">
+      <div class="q-title">1. اختر نوع الاختبار:</div>
+      <div class="tabs" id="mode-tabs">
+        <button class="tab-btn active" onclick="setMode('words')">📚 الكلمات (966 كلمة)</button>
+        <button class="tab-btn" onclick="setMode('grammar')">📘 القواعد (A1–C2)</button>
+        <button class="tab-btn" onclick="setMode('phonics')">🔤 نطق الحروف (Phonics)</button>
+      </div>
+
+      <div id="level-section">
+        <div class="q-title">2. اختر المستوى:</div>
+        <div class="tabs" id="level-tabs"></div>
+      </div>
+
+      <div class="center" style="margin-top:18px;">
+        <button class="action-btn primary" onclick="startQuiz()">ابدأ الاختبار الآن (10 أسئلة)</button>
+      </div>
+    </section>
+
+    <section class="panel" id="quiz-panel" style="display:none;">
+      <div class="row">
+        <span class="score-pill" id="progress-pill">السؤال 1 من 10</span>
+        <span class="score-pill" id="score-pill">النقاط: 0</span>
+      </div>
+      <div class="q-title" id="q-prompt"></div>
+      <div class="q-sub" id="q-sub"></div>
+      <div class="q-en" id="q-display"></div>
+      <div class="options" id="options-box"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="row" style="margin-top:18px; margin-bottom:0;">
+        <button class="action-btn" onclick="backToSetup()">تغيير الاختبار</button>
+        <button class="action-btn primary" id="next-btn" style="display:none;" onclick="nextQuestion()">السؤال التالي ←</button>
+      </div>
+    </section>
+
+    <section class="panel center" id="result-panel" style="display:none;">
+      <div class="q-title">🎉 انتهت الجولة!</div>
+      <div class="result-score" id="final-score">0 / 10</div>
+      <p class="q-sub" id="final-msg"></p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+        <button class="action-btn primary" onclick="startQuiz()">إعادة اختبار جديد</button>
+        <button class="action-btn" onclick="backToSetup()">العودة للقائمة</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/theme.js"></script>
+  <script>
+    const LEVELS = ["الكل", "A1", "A2", "B1", "B2", "C1", "C2"];
+    const TOTAL_Q = 10;
+
+    const PHONICS_BANK = [
+      { q: "كيف يُنطق حرف C في كلمة City؟", word: "City", ans: "س (/s/)", opts: ["س (/s/)", "ك (/k/)", "ش (/ʃ/)", "تش (/tʃ/)"], tip: "C يُنطق (س) إذا جاء بعده e أو i أو y." },
+      { q: "كيف يُنطق حرف C في كلمة Cat؟", word: "Cat", ans: "ك (/k/)", opts: ["س (/s/)", "ك (/k/)", "ز (/z/)", "صامت"], tip: "C يُنطق (ك) مع باقي الحروف." },
+      { q: "كيف يُنطق حرفا PH في كلمة Phone؟", word: "Phone", ans: "ف (/f/)", opts: ["ب (/p/)", "هـ (/h/)", "ف (/f/)", "ث (/θ/)"], tip: "PH يُنطق دائماً (ف)." },
+      { q: "ما هو الحرف الصامت في كلمة Know؟", word: "Know", ans: "K", opts: ["K", "N", "O", "W"], tip: "يسكت حرف K إذا جاء بعده N في أول الكلمة." },
+      { q: "ما هو الحرف الصامت في كلمة Write؟", word: "Write", ans: "W", opts: ["W", "R", "T", "E فقط"], tip: "يسكت حرف W إذا جاء بعده R في أول الكلمة." },
+      { q: "كيف يُنطق حرفا CH في كلمة Chair؟", word: "Chair", ans: "تش (/tʃ/)", opts: ["ش (/ʃ/)", "تش (/tʃ/)", "ك (/k/)", "س (/s/)"], tip: "CH يُنطق غالباً (تش)." },
+      { q: "كيف يُنطق حرفا SH في كلمة Shop؟", word: "Shop", ans: "ش (/ʃ/)", opts: ["ش (/ʃ/)", "س (/s/)", "تش (/tʃ/)", "هـ (/h/)"], tip: "SH يُنطق دائماً (ش)." },
+      { q: "كيف تُنطق نهاية -ed في كلمة Wanted؟", word: "Wanted", ans: "إد (/ɪd/)", opts: ["ت (/t/)", "د (/d/)", "إد (/ɪd/)", "صامتة"], tip: "تُنطق (إد) فقط بعد صوت t أو d." },
+      { q: "كيف تُنطق نهاية -ed في كلمة Worked؟", word: "Worked", ans: "ت (/t/)", opts: ["ت (/t/)", "د (/d/)", "إد (/ɪd/)", "ز (/z/)"], tip: "تُنطق (ت) بعد الأصوات المهموسة مثل k." },
+      { q: "كيف تُنطق TION في كلمة Station؟", word: "Station", ans: "شِن (/ʃən/)", opts: ["تين", "شِن (/ʃən/)", "زون", "كون"], tip: "المقطع TION يُنطق دائماً (شِن)." },
+      { q: "كيف يُنطق GH في كلمة Night؟", word: "Night", ans: "صامتة", opts: ["ف (/f/)", "غ (/g/)", "صامتة", "هـ (/h/)"], tip: "GH صامتة في أغلب الكلمات مثل Night و Light." },
+      { q: "كيف يُنطق GH في كلمة Laugh؟", word: "Laugh", ans: "ف (/f/)", opts: ["ف (/f/)", "صامتة", "ق (/g/)", "ش (/ʃ/)"], tip: "تُنطق GH (ف) في كلمات مثل Laugh و Enough." }
+    ];
+
+    let WORDS = [];
+    let GRAMMAR = [];
+    let mode = "words";
+    let activeLevel = "الكل";
+    let questions = [];
+    let qIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function speakText(text) {
+      if (typeof window.tmSpeak === "function") {
+        window.tmSpeak(text, "en-US");
+        return;
+      }
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function setMode(m) {
+      mode = m;
+      document.querySelectorAll("#mode-tabs .tab-btn").forEach((b, idx) => {
+        b.classList.toggle("active", (idx === 0 && m === "words") || (idx === 1 && m === "grammar") || (idx === 2 && m === "phonics"));
+      });
+      document.getElementById("level-section").style.display = m === "phonics" ? "none" : "block";
+    }
+
+    function renderLevels() {
+      document.getElementById("level-tabs").innerHTML = LEVELS.map(lv => `
+        <button class="lv-btn ${lv === activeLevel ? "active" : ""}" onclick="setLevel('${lv}')">${lv}</button>
+      `).join("");
+    }
+
+    function setLevel(lv) {
+      activeLevel = lv;
+      renderLevels();
+    }
+
+    function buildQuestions() {
+      if (mode === "phonics") {
+        return shuffle(PHONICS_BANK).slice(0, Math.min(TOTAL_Q, PHONICS_BANK.length)).map(item => ({
+          prompt: item.q,
+          sub: "اضغط على زر الاستماع لتسمع الكلمة ثم اختر الإجابة الصحيحة.",
+          display: item.word,
+          speak: item.word,
+          options: shuffle(item.opts),
+          answer: item.ans,
+          tip: item.tip
+        }));
+      }
+
+      if (mode === "words") {
+        const pool = activeLevel === "الكل" ? WORDS : WORDS.filter(w => w.level === activeLevel);
+        const source = pool.length >= 4 ? pool : WORDS;
+        return shuffle(source).slice(0, Math.min(TOTAL_Q, source.length)).map(item => {
+          const distractors = shuffle(WORDS.filter(w => w.ar !== item.ar)).slice(0, 3).map(w => w.ar);
+          return {
+            prompt: "ما هو المعنى الصحيح لهذه الكلمة؟",
+            sub: `المستوى: ${item.level} • النطق التقريبي: ${item.pron || ""}`,
+            display: item.word,
+            speak: item.word,
+            options: shuffle([item.ar, ...distractors]),
+            answer: item.ar,
+            tip: `${item.word} = ${item.ar} (${item.ex})`
+          };
+        });
+      }
+
+      // grammar
+      const gPool = activeLevel === "الكل" ? GRAMMAR : GRAMMAR.filter(g => g.level === activeLevel);
+      const gSource = gPool.length >= 4 ? gPool : GRAMMAR;
+      return shuffle(gSource).slice(0, Math.min(TOTAL_Q, gSource.length)).map(item => {
+        const distractors = shuffle(GRAMMAR.filter(g => g.title !== item.title)).slice(0, 3).map(g => g.title);
+        return {
+          prompt: "أي قاعدة تناسب هذا الوصف والصيغة؟",
+          sub: item.desc,
+          display: item.rule || item.ex,
+          speak: item.ex || "",
+          options: shuffle([item.title, ...distractors]),
+          answer: item.title,
+          tip: `المثال: ${item.ex} — ${item.exAr}`
+        };
+      });
+    }
+
+    function startQuiz() {
+      questions = buildQuestions();
+      if (!questions.length) {
+        alert("جاري تحميل البيانات، حاول بعد لحظة.");
+        return;
+      }
+      qIndex = 0;
+      score = 0;
+      document.getElementById("setup-panel").style.display = "none";
+      document.getElementById("result-panel").style.display = "none";
+      document.getElementById("quiz-panel").style.display = "block";
+      showQuestion();
+    }
+
+    function showQuestion() {
+      answered = false;
+      const q = questions[qIndex];
+      document.getElementById("progress-pill").textContent = `السؤال ${qIndex + 1} من ${questions.length}`;
+      document.getElementById("score-pill").textContent = `النقاط: ${score}`;
+      document.getElementById("q-prompt").textContent = q.prompt;
+      document.getElementById("q-sub").textContent = q.sub;
+      const disp = document.getElementById("q-display");
+      disp.innerHTML = `<span>${q.display}</span>` + (q.speak ? `<button class="speak-btn" onclick="speakText('${String(q.speak).replace(/'/g, "\\'")}')">🔊 استمع</button>` : "");
+
+      const fb = document.getElementById("feedback");
+      fb.className = "feedback";
+      fb.textContent = "";
+      document.getElementById("next-btn").style.display = "none";
+
+      document.getElementById("options-box").innerHTML = q.options.map((opt, idx) => `
+        <button class="opt-btn" onclick="chooseOption(${idx})">${opt}</button>
+      `).join("");
+    }
+
+    function chooseOption(idx) {
+      if (answered) return;
+      answered = true;
+      const q = questions[qIndex];
+      const btns = document.querySelectorAll(".opt-btn");
+      const chosen = q.options[idx];
+      const isRight = chosen === q.answer;
+      if (isRight) score++;
+
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (q.options[i] === q.answer) b.classList.add("correct");
+        else if (i === idx && !isRight) b.classList.add("wrong");
+      });
+
+      const fb = document.getElementById("feedback");
+      fb.className = "feedback " + (isRight ? "ok" : "bad");
+      fb.textContent = (isRight ? "✅ إجابة صحيحة! " : `❌ الإجابة الصحيحة هي: ${q.answer}. `) + q.tip;
+      document.getElementById("score-pill").textContent = `النقاط: ${score}`;
+      document.getElementById("next-btn").style.display = "inline-block";
+    }
+
+    function nextQuestion() {
+      qIndex++;
+      if (qIndex < questions.length) {
+        showQuestion();
+      } else {
+        document.getElementById("quiz-panel").style.display = "none";
+        document.getElementById("result-panel").style.display = "block";
+        document.getElementById("final-score").textContent = `${score} / ${questions.length}`;
+        const pct = Math.round((score / questions.length) * 100);
+        document.getElementById("final-msg").textContent =
+          pct >= 80 ? "أداء ممتاز جداً! استمر على هذا المستوى الرائع." :
+          pct >= 50 ? "أداء جيد! مراجعة سريعة وستصل للدرجة الكاملة." :
+          "بداية جيدة! راجع البطاقات وأعد المحاولة.";
+      }
+    }
+
+    function backToSetup() {
+      document.getElementById("quiz-panel").style.display = "none";
+      document.getElementById("result-panel").style.display = "none";
+      document.getElementById("setup-panel").style.display = "block";
+    }
+
+    async function initData() {
+      renderLevels();
+      try {
+        const [wRes, gRes] = await Promise.all([
+          fetch("data/en/words-all.json"),
+          fetch("data/en/grammar.json")
+        ]);
+        WORDS = wRes.ok ? await wRes.json() : [];
+        GRAMMAR = gRes.ok ? await gRes.json() : [];
+      } catch (e) {}
+    }
+    initData();
+  </script>
+</body>
+</html>
