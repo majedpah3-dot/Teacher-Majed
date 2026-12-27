@@ -1,48 +1,88 @@
 ﻿[
   {
-    "title": "ضمائر الفاعل (Subject Pronouns)",
+    "title": "الأسماء (Nouns)",
     "level": "A1",
-    "desc": "توضع ضمائر الفاعل في بداية الجملة قبل الفعل لتحدد الشخص الذي يقوم بالفعل. تُستخدم بدلاً من تكرار اسم الشخص في كل جملة.",
-    "rule": "I (أنا) • You (أنت/أنتم) • He (هو) • She (هي) • It (لغير العاقل) • We (نحن) • They (هم)",
-    "ex": "She is a student.",
-    "exAr": "هي طالبة."
+    "desc": "الاسم يدل على إنسان أو حيوان أو مكان أو شيء. ينقسم إلى مفرد وجمع، ومعدود (يُجمع مثل book/books) وغير معدود (لا يُجمع مثل water).",
+    "rule": "مفرد: book | جمع: +s / +es | غير معدود: water, sugar",
+    "ex": "I have two books and some water.",
+    "exAr": "لدي كتابان وبعض الماء."
   },
   {
-    "title": "ضمائر المفعول به والملكية",
+    "title": "الضمائر (Pronouns)",
     "level": "A1",
-    "desc": "ضمائر المفعول به تأتي بعد الفعل أو حرف الجر لمن وقع عليه الفعل، أما صفات الملكية فتأتي قبل الاسم لتبيّن لمن يعود الشيء.",
-    "rule": "me/my | you/your | him/his | her/her | it/its | us/our | them/their",
-    "ex": "This is my book. Give it to me.",
-    "exAr": "هذا كتابي. أعطني إياه."
+    "desc": "تُستخدم الضمائر بدلاً من تكرار الاسم. ضمائر الفاعل تأتي قبل الفعل، وضمائر المفعول به تأتي بعد الفعل أو حرف الجر.",
+    "rule": "I/me • You/you • He/him • She/her • It/it • We/us • They/them",
+    "ex": "She is my friend. I called her yesterday.",
+    "exAr": "هي صديقتي. اتصلت بها أمس."
   },
   {
-    "title": "فعل الكينونة (Verb to Be)",
+    "title": "أدوات التعريف والنكرة (Articles)",
     "level": "A1",
-    "desc": "هو أهم فعل في الإنجليزية ويُستخدم للتعريف بالنفس أو وصف الحالة أو المكان. في الماضي يتحول am و is إلى was، وتتحول are إلى were.",
-    "rule": "I am | He/She/It is | You/We/They are | الماضي: was / were",
-    "ex": "I am happy today.",
-    "exAr": "أنا سعيد اليوم."
-  },
-  {
-    "title": "أدوات التعريف والنكرة (a / an / the)",
-    "level": "A1",
-    "desc": "نستخدم a قبل الكلمة المفردة التي تبدأ بصوت ساكن، و an قبل الكلمة التي تبدأ بصوت علة (a, e, i, o, u)، و the للشيء المحدد أو المعروف للطرفين.",
-    "rule": "a book | an apple | the sun",
+    "desc": "نستخدم a قبل المفرد الذي يبدأ بصوت ساكن، و an قبل صوت علة (a, e, i, o, u)، و the للشيء المحدد أو المعروف للطرفين.",
+    "rule": "a + ساكن | an + علة | the = الـ (محدد)",
     "ex": "I ate an apple and read the book.",
     "exAr": "أكلت تفاحة وقرأت الكتاب."
   },
   {
-    "title": "الجمع (Plural Nouns)",
+    "title": "أسماء الإشارة (Demonstratives)",
     "level": "A1",
-    "desc": "لتحويل الاسم المفرد إلى جمع نضيف عادةً s، وإذا انتهت الكلمة بـ s, sh, ch, x, o نضيف es. توجد أيضاً أسماء شاذة يتغير شكلها بالكامل ولا نضيف لها s.",
-    "rule": "نضيف s أو es • شاذ: man→men, child→children, foot→feet",
-    "ex": "One child, two children.",
-    "exAr": "طفل واحد، طفلان."
+    "desc": "نستخدم this للمفرد القريب و that للمفرد البعيد، و these للجمع القريب و those للجمع البعيد.",
+    "rule": "قريب: this (مفرد) / these (جمع) | بعيد: that / those",
+    "ex": "This is my phone, and those are my keys.",
+    "exAr": "هذا هاتفي، وتلك مفاتيحي."
+  },
+  {
+    "title": "الملكية (Possessives)",
+    "level": "A1",
+    "desc": "لإظهار لمن يعود الشيء نستخدم صفات الملكية قبل الاسم (my, your...) أو نضيف 's إلى نهاية اسم الشخص.",
+    "rule": "my/your/his/her/our/their + Noun | Ali's car",
+    "ex": "This is Majed's book. It is his favorite.",
+    "exAr": "هذا كتاب ماجد. إنه كتابه المفضل."
+  },
+  {
+    "title": "الأرقام الأساسية والترتيبية (Numbers)",
+    "level": "A1",
+    "desc": "الأساسية تُستخدم للعد (one, two, three)، والترتيبية تُستخدم للترتيب والتواريخ (first, second, third).",
+    "rule": "أساسي: 1 one, 2 two | ترتيبي: 1st first, 2nd second, 3rd third",
+    "ex": "Today is the first day of the week.",
+    "exAr": "اليوم هو اليوم الأول من الأسبوع."
+  },
+  {
+    "title": "فعل الكينونة (Verb to Be)",
+    "level": "A1",
+    "desc": "أهم فعل في الإنجليزية للتعريف بالنفس أو الوصف أو المكان. في الماضي تتحول am/is إلى was وتتحول are إلى were.",
+    "rule": "I am | He/She/It is | You/We/They are | الماضي: was / were",
+    "ex": "I am ready, and they are happy.",
+    "exAr": "أنا جاهز، وهم سعداء."
+  },
+  {
+    "title": "فعل الملكية (Verb to Have)",
+    "level": "A1",
+    "desc": "يُستخدم للتعبير عن الملكية أو الامتلاك. نستخدم has مع he/she/it، و have مع باقي الضمائر، والماضي للجميع had.",
+    "rule": "I/You/We/They have | He/She/It has | الماضي: had",
+    "ex": "She has a white car.",
+    "exAr": "هي تمتلك سيارة بيضاء."
+  },
+  {
+    "title": "الفعل المساعد (Verb to Do)",
+    "level": "A1",
+    "desc": "يُستخدم كفعل بمعنى (يفعل)، وكفعل مساعد لتكوين النفي والسؤال في المضارع البسيط والماضي البسيط.",
+    "rule": "do (I/You/We/They) | does (He/She/It) | did (الماضي)",
+    "ex": "Do you speak English? Yes, I do.",
+    "exAr": "هل تتحدث الإنجليزية؟ نعم، أتحدث."
+  },
+  {
+    "title": "التعبير عن الوجود (There is / There are)",
+    "level": "A1",
+    "desc": "نستخدم There is عندما نذكر شيئاً مفرداً أو غير معدود (يوجد)، و There are عندما نذكر أشياء جمعاً (يوجد).",
+    "rule": "There is + مفرد/غير معدود | There are + جمع",
+    "ex": "There is a pen on the desk. There are three chairs.",
+    "exAr": "يوجد قلم على المكتب. يوجد ثلاثة كراسٍ."
   },
   {
     "title": "المضارع البسيط (Present Simple)",
     "level": "A1",
-    "desc": "يُستخدم للحديث عن العادات اليومية المتكررة والحقائق العامة. القاعدة الأهم: إذا كان الفاعل he أو she أو it نضيف حرف s إلى نهاية الفعل.",
+    "desc": "يُستخدم للعادات اليومية والحقائق العامة. القاعدة الأهم: نضيف s للفعل إذا كان الفاعل he أو she أو it.",
     "rule": "I/You/We/They + Verb | He/She/It + Verb-s",
     "ex": "He drinks coffee every morning.",
     "exAr": "هو يشرب القهوة كل صباح."
@@ -50,81 +90,81 @@
   {
     "title": "المضارع المستمر (Present Continuous)",
     "level": "A1",
-    "desc": "يُستخدم لوصف فعل يحدث الآن في لحظة الكلام. يتكون من فعل الكينونة (am / is / are) متبوعاً بالفعل مضافاً إليه ing.",
+    "desc": "يصف فعلاً يحدث الآن في لحظة الكلام. يتكون من فعل الكينونة (am/is/are) متبوعاً بالفعل مضافاً إليه ing.",
     "rule": "am / is / are + Verb-ing",
     "ex": "She is studying English right now.",
     "exAr": "هي تدرس الإنجليزية الآن."
   },
   {
-    "title": "الماضي البسيط (Past Simple)",
-    "level": "A2",
-    "desc": "يُستخدم للحديث عن حدث بدأ وانتهى في الماضي في وقت معروف. الأفعال المنتظمة نضيف لها ed، أما الأفعال الشاذة فيُحفظ تصريفها الثاني.",
-    "rule": "أفعال منتظمة (+ed) • شاذة (التصريف الثاني)",
-    "ex": "I visited London last year.",
-    "exAr": "زرت لندن العام الماضي."
-  },
-  {
-    "title": "الماضي المستمر (Past Continuous)",
-    "level": "A2",
-    "desc": "يُستخدم لوصف فعل كان مستمراً في وقت محدد في الماضي، وغالباً ما يأتي مع فعل آخر قصير قاطعه.",
-    "rule": "was / were + Verb-ing",
-    "ex": "They were watching TV at 8 PM.",
-    "exAr": "كانوا يشاهدون التلفاز الساعة الثامنة مساءً."
-  },
-  {
-    "title": "المستقبل (will / going to)",
-    "level": "A2",
-    "desc": "نستخدم will للقرارات السريعة والوعود والتوقعات، ونستخدم going to للخطط والنوايا التي اتخذتها مسبقاً قبل لحظة الكلام.",
-    "rule": "Subject + will / (am/is/are going to) + Verb",
-    "ex": "I am going to travel next week.",
-    "exAr": "سأسافر الأسبوع القادم."
-  },
-  {
-    "title": "المضارع التام (Present Perfect)",
-    "level": "B1",
-    "desc": "يربط بين الماضي والحاضر؛ نستخدمه لحدث انتهى لتوه أو له أثر واضح الآن، أو لخبرة حياتية دون تحديد وقت دقيق.",
-    "rule": "have / has + P.P. (التصريف الثالث)",
-    "ex": "I have finished my homework.",
-    "exAr": "لقد أنهيت واجبي المنزلي."
-  },
-  {
-    "title": "حروف الجر (in / on / at)",
+    "title": "حروف الجر الأساسية (in / on / at)",
     "level": "A1",
-    "desc": "تُستخدم للوقت والمكان: at للساعة المحددة والأماكن الدقيقة، on للأيام والتواريخ والأسطح، و in للشهور والسنوات والفترات الطويلة.",
+    "desc": "نستخدم at للساعة المحددة والأماكن الدقيقة، و on للأيام والتواريخ والأسطح، و in للشهور والسنوات والفترات الطويلة.",
     "rule": "at (الساعة) • on (الأيام) • in (الشهور والسنوات)",
-    "ex": "See you at 8 o'clock on Monday.",
-    "exAr": "أراك الساعة الثامنة يوم الإثنين."
+    "ex": "The meeting is at 9 AM on Monday in January.",
+    "exAr": "الاجتماع الساعة 9 صباحاً يوم الإثنين في شهر يناير."
   },
   {
-    "title": "المقارنة والتفضيل (Comparatives)",
-    "level": "A2",
-    "desc": "للصفات القصيرة نضيف er للمقارنة بين اثنين و est للتفضيل، وللصفات الطويلة نضع more قبل الصفة للمقارنة و the most للتفضيل.",
-    "rule": "قصير: taller than / the tallest • طويل: more / the most",
-    "ex": "This car is faster than that one.",
-    "exAr": "هذه السيارة أسرع من تلك."
+    "title": "الصفات الأساسية (Adjectives)",
+    "level": "A1",
+    "desc": "الصفة تصف الاسم وتأتي قبله في الإنجليزية (عكس العربية) أو بعد فعل الكينونة (am/is/are). الصفة لا تُجمع.",
+    "rule": "Adjective + Noun | Subject + be + Adjective",
+    "ex": "This is a big house. The house is big.",
+    "exAr": "هذا بيت كبير. البيت كبير."
   },
   {
-    "title": "الأفعال الناقصة (Modal Verbs)",
-    "level": "B1",
-    "desc": "تُستخدم للتعبير عن القدرة (can)، النصيحة (should)، الإلزام (must)، أو الإذن (may). يأتي الفعل بعدها دائماً بصيغته الأساسية بدون أي إضافة.",
-    "rule": "can / could / must / should / may + Base Verb",
-    "ex": "You should practice every day.",
-    "exAr": "يجب عليك أن تتدرب كل يوم."
+    "title": "ترتيب الكلمات في الجملة (Word Order)",
+    "level": "A1",
+    "desc": "الجملة الخبرية البسيطة في الإنجليزية تبدأ بالفاعل، ثم الفعل، ثم المفعول به أو تكملة الجملة.",
+    "rule": "Subject (فاعل) + Verb (فعل) + Object (مفعول به)",
+    "ex": "I learn English every day.",
+    "exAr": "أنا أتعلم الإنجليزية كل يوم."
   },
   {
-    "title": "الجمل الشرطية (Conditionals)",
-    "level": "B1",
-    "desc": "تربط بين شرط ونتيجة. النوع الأول يُستخدم للحديث عن مواقف محتملة الحدوث في المستقبل: إذا تحقق الشرط في المضارع، ستحدث النتيجة بـ will.",
-    "rule": "If + Present Simple, will + Base Verb",
-    "ex": "If you study hard, you will succeed.",
-    "exAr": "إذا درست بجد، ستنجح."
+    "title": "النفي (Negative Sentences)",
+    "level": "A1",
+    "desc": "للنفي نضيف not بعد فعل الكينونة أو الفعل المساعد، وفي المضارع البسيط نستخدم don't أو doesn't مع إرجاع الفعل للأصل.",
+    "rule": "be + not | don't / doesn't + Base Verb",
+    "ex": "I do not like cold weather.",
+    "exAr": "أنا لا أحب الطقس البارد."
   },
   {
-    "title": "المبني للمجهول (Passive Voice)",
-    "level": "B2",
-    "desc": "نستخدمه عندما يكون الفعل أو النتيجة أهم من الشخص الذي قام بالفعل، أو عندما لا نعرف الفاعل. يتكون من فعل الكينونة + التصريف الثالث.",
-    "rule": "be (am/is/are/was/were) + P.P.",
-    "ex": "English is spoken all over the world.",
-    "exAr": "اللغة الإنجليزية يُتحدَّث بها في كل أنحاء العالم."
+    "title": "الأسئلة بـ هل (Yes/No Questions)",
+    "level": "A1",
+    "desc": "نبدأ السؤال بفعل الكينونة (Am/Is/Are) أو الفعل المساعد (Do/Does/Did) ثم الفاعل، وتكون الإجابة بـ Yes أو No.",
+    "rule": "Is/Are أو Do/Does + Subject + ... ?",
+    "ex": "Are you a student? Yes, I am.",
+    "exAr": "هل أنت طالب؟ نعم، أنا كذلك."
+  },
+  {
+    "title": "الأسئلة بأدوات الاستفهام (Wh- Questions)",
+    "level": "A1",
+    "desc": "تبدأ بأداة استفهام للحصول على معلومة محددة: What (ماذا)، Where (أين)، When (متى)، Who (من)، Why (لماذا).",
+    "rule": "Wh-Word + Auxiliary + Subject + Verb ?",
+    "ex": "Where do you live?",
+    "exAr": "أين تسكن؟"
+  },
+  {
+    "title": "صيغة الأمر والنهي (Imperatives)",
+    "level": "A1",
+    "desc": "لإعطاء أمر أو طلب نبدأ مباشرةً بالفعل في المصدر بدون فاعل. وللنهي نضع Don't قبل الفعل.",
+    "rule": "الأمر: Base Verb | النهي: Don't + Base Verb",
+    "ex": "Open the book. Don't be late.",
+    "exAr": "افتح الكتاب. لا تتأخر."
+  },
+  {
+    "title": "أدوات الربط الأساسية (Conjunctions)",
+    "level": "A1",
+    "desc": "تربط بين كلمتين أو جملتين: and (و - للإضافة)، but (لكن - للتناقض)، or (أو - للتخيير)، because (لأن - للسبب).",
+    "rule": "and (و) • but (لكن) • or (أو) • because (لأن)",
+    "ex": "I study English because it is important.",
+    "exAr": "أدرس الإنجليزية لأنها مهمة."
+  },
+  {
+    "title": "القدرة والاستطاعة (Can / Can't)",
+    "level": "A1",
+    "desc": "نستخدم can للتعبير عن القدرة أو الإمكانية، و can't للنفي، ويأتي الفعل بعدها دائماً بصيغته الأساسية بدون أي إضافة.",
+    "rule": "Subject + can / can't + Base Verb",
+    "ex": "I can swim, but I can't drive.",
+    "exAr": "أستطيع السباحة، لكن لا أستطيع القيادة."
   }
 ]
