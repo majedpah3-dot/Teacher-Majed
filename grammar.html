@@ -1,0 +1,278 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قواعد اللغة الإنجليزية (A1 - C2) | المعلم ماجد</title>
+  <style>
+    :root {
+      --bg: #fff6f3;
+      --card: #ffffff;
+      --text: #2b2d42;
+      --muted: #5c6370;
+      --primary: #e07a5f;
+      --primary-dark: #c45b40;
+      --border: #f2d5cc;
+      --soft: #fdece6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; padding-bottom: 70px; }
+    header {
+      background: var(--soft);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 21px; color: var(--text); }
+    .brand p { font-size: 13px; color: var(--muted); }
+    .back-btn {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .2s;
+    }
+    .back-btn:hover { background: var(--primary); color: #fff; }
+    main { max-width: 1180px; margin: 22px auto 0; padding: 0 16px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 16px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: .15s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .status { font-size: 14px; color: var(--muted); margin-bottom: 14px; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .level-badge {
+      align-self: flex-start;
+      background: var(--soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+    .card h2 { font-size: 18.5px; color: var(--text); }
+    .card p { font-size: 14.5px; color: var(--muted); }
+    .rule-box {
+      background: var(--soft);
+      border-right: 4px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      direction: ltr;
+      text-align: left;
+    }
+    .ex-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .ex-en {
+      direction: ltr;
+      text-align: left;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .ex-ar { color: var(--muted); margin-top: 4px; font-size: 13.5px; }
+    .speak-btn {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      border-radius: 8px;
+      padding: 3px 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .speak-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .empty { text-align: center; padding: 40px 16px; color: var(--muted); font-size: 16px; grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>📘 قواعد اللغة الإنجليزية (A1 – C2)</h1>
+        <p>منصة المعلم ماجد — صفّ القواعد حسب المستوى واستمع لنطق الأمثلة</p>
+      </div>
+      <a class="back-btn" href="index.html">← العودة للمنصة الرئيسية</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <input id="search" class="search-box" type="search" placeholder="ابحث باسم القاعدة أو الشرح أو المثال..." />
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="status" id="status">جاري تحميل بطاقات القواعد...</div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <script src="assets/theme.js"></script>
+  <script>
+    const LEVELS = ["الكل", "A1", "A2", "B1", "B2", "C1", "C2"];
+    let ALL_RULES = [];
+    let activeLevel = "الكل";
+    let searchTerm = "";
+
+    function speakText(text) {
+      if (typeof window.tmSpeak === "function") {
+        window.tmSpeak(text, "en-US");
+        return;
+      }
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function renderFilters() {
+      document.getElementById("filters").innerHTML = LEVELS.map(lv => `
+        <button class="filter-btn ${lv === activeLevel ? "active" : ""}" onclick="setLevel('${lv}')">${lv}</button>
+      `).join("");
+    }
+
+    function setLevel(lv) {
+      activeLevel = lv;
+      renderFilters();
+      renderCards();
+    }
+
+    function renderCards() {
+      const q = searchTerm.trim().toLowerCase();
+      const list = ALL_RULES.filter(r => {
+        const matchLv = activeLevel === "الكل" || r.level === activeLevel;
+        if (!matchLv) return false;
+        if (!q) return true;
+        return (
+          String(r.title || "").toLowerCase().includes(q) ||
+          String(r.desc || "").toLowerCase().includes(q) ||
+          String(r.rule || "").toLowerCase().includes(q) ||
+          String(r.ex || "").toLowerCase().includes(q) ||
+          String(r.exAr || "").toLowerCase().includes(q)
+        );
+      });
+
+      document.getElementById("status").textContent =
+        `عرض ${list.length} من أصل ${ALL_RULES.length} قاعدة` + (activeLevel === "الكل" ? "" : ` في المستوى ${activeLevel}`);
+
+      const grid = document.getElementById("grid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">لا توجد قواعد مطابقة للبحث الحالي.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(r => `
+        <article class="card">
+          <span class="level-badge">${r.level}</span>
+          <h2>${r.title}</h2>
+          <p>${r.desc}</p>
+          <div class="rule-box">${r.rule || ""}</div>
+          <div class="ex-box">
+            <div class="ex-en">
+              <span>${r.ex || ""}</span>
+              <button class="speak-btn" onclick="speakText('${escapeAttr(r.ex)}')">🔊 استمع</button>
+            </div>
+            <div class="ex-ar">${r.exAr || ""}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    fetch("data/en/grammar.json")
+      .then(r => r.ok ? r.json() : [])
+      .then(data => {
+        ALL_RULES = Array.isArray(data) ? data : [];
+        renderFilters();
+        renderCards();
+      })
+      .catch(() => {
+        document.getElementById("status").textContent = "تعذر تحميل ملف data/en/grammar.json.";
+      });
+
+    document.getElementById("search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderCards();
+    });
+  </script>
+</body>
+</html>
