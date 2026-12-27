@@ -550,5 +550,69 @@
         "rule":  "Non-defining: , who / which ... , (بدون that)",
         "ex":  "Riyadh, which is the capital, is very modern.",
         "exAr":  "الرياض، التي هي العاصمة، حديثة جداً."
+    },
+    {
+        "title":  "الجمل الشرطية المختلطة (Mixed Conditionals)",
+        "level":  "C1",
+        "desc":  "تُستخدم للربط بين زمنين مختلفين، مثل: سبب في الماضي ونتيجة في الحاضر، أو حالة ثابتة في الحاضر ونتيجة كانت في الماضي.",
+        "rule":  "If + Past Perfect, would + Base Verb (Past → Present)",
+        "ex":  "If I had studied medicine, I would be a doctor now.",
+        "exAr":  "لو كنت درست الطب (في الماضي)، لكنت طبيباً الآن (في الحاضر)."
+    },
+    {
+        "title":  "القلب للتأكيد (Inversion for Emphasis)",
+        "level":  "C1",
+        "desc":  "في الأسلوب الرسمي أو الأدبي، نبدأ الجملة بظرف نفي (مثل Never, Rarely, Not only) ونقلب ترتيب الفعل المساعد قبل الفاعل.",
+        "rule":  "Negative Adverb + Auxiliary + Subject + Verb",
+        "ex":  "Never have I seen such a clear explanation.",
+        "exAr":  "لم أرَ في حياتي شرحاً بهذا الوضوح."
+    },
+    {
+        "title":  "الجمل المقسومة للتأكيد (Cleft Sentences)",
+        "level":  "C1",
+        "desc":  "تُستخدم لتسليط الضوء على جزء محدد من الجملة (الشخص، أو الشيء، أو الوقت) باستخدام It is/was ... that أو What ... is.",
+        "rule":  "It is/was + Focus + that/who ... | What + S + V + is ...",
+        "ex":  "It was practice that made him fluent.",
+        "exAr":  "الممارسة هي التي جعلته طليقاً."
+    },
+    {
+        "title":  "جمل الحال المختصرة (Participle Clauses)",
+        "level":  "C1",
+        "desc":  "تختصر الجمل الطويلة عبر استبدال جملة الوصل أو السبب باسم الفاعل (V-ing) أو اسم المفعول (V3) لتصبح الكتابة أكثر سلاسة ورقيّاً.",
+        "rule":  "V-ing (Active) | V3 (Passive)",
+        "ex":  "Having finished his work, he went home early.",
+        "exAr":  "بعد أن أنهى عمله، عاد إلى المنزل مبكراً."
+    },
+    {
+        "title":  "صيغة الافتراض والطلب الرسمي (Subjunctive Mood)",
+        "level":  "C1",
+        "desc":  "تُستخدم بعد أفعال وأوصاف التوصية والضرورة (مثل suggest, insist, essential) ويبقى الفعل في صورته الأساسية المجردة حتى مع he/she.",
+        "rule":  "suggest / essential + that + Subject + Base Verb",
+        "ex":  "It is essential that he be on time.",
+        "exAr":  "من الضروري أن يكون في الموعد المحدد."
+    },
+    {
+        "title":  "الروابط الخطابية المتقدمة (Discourse Markers)",
+        "level":  "C2",
+        "desc":  "كلمات وعبارات ربط احترافية تنظّم المقالات والنقاشات المتقدمة مثل: nevertheless (ومع ذلك)، moreover (علاوة على ذلك)، albeit (وإن كان).",
+        "rule":  "Nevertheless • Moreover • Consequently • Albeit",
+        "ex":  "The task was difficult; nevertheless, she succeeded.",
+        "exAr":  "كانت المهمة صعبة؛ ومع ذلك، فقد نجحت."
+    },
+    {
+        "title":  "الحذف والاستعاضة (Ellipsis \u0026 Substitution)",
+        "level":  "C2",
+        "desc":  "تجنّب التكرار في الجمل عبر حذف الكلمات المفهومة من السياق (Ellipsis) أو استبدالها بكلمات مثل one, do, so (Substitution).",
+        "rule":  "Use: one / do / so لتجنّب تكرار الاسم أو الفعل",
+        "ex":  "I prefer the peach theme, while he prefers the dark one.",
+        "exAr":  "أفضّل الثيم الوردي الخوخي، بينما يفضّل هو الثيم الليلي."
+    },
+    {
+        "title":  "التقديم والتأخير الأدبي (Fronting \u0026 Hedging)",
+        "level":  "C2",
+        "desc":  "Fronting هو تقديم جزء من الجملة للبداية للتركيز، و Hedging هو تخفيف حدة الكلام في الأسلوب الأكاديمي (مثل It appears that, tend to).",
+        "rule":  "Hedging: tend to • appear to • arguably",
+        "ex":  "It appears that daily listening significantly boosts fluency.",
+        "exAr":  "يبدو أن الاستماع اليومي يعزّز الطلاقة بشكل ملحوظ."
     }
 ]
