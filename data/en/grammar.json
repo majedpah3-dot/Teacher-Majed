@@ -302,5 +302,133 @@
         "rule":  "Capital: Start, Names, Days, I | End: . ? !",
         "ex":  "On Monday, Ali and I went to London.",
         "exAr":  "في يوم الإثنين، ذهبت أنا وعلي إلى لندن."
+    },
+    {
+        "title":  "المضارع التام (Present Perfect)",
+        "level":  "B1",
+        "desc":  "يُستخدم للحديث عن تجارب حياتية بدون وقت محدد، أو أفعال بدأت في الماضي ولا تزال مستمرة أو لها أثر في الحاضر.",
+        "rule":  "have / has + V3 (Past Participle)",
+        "ex":  "I have visited Dubai three times.",
+        "exAr":  "لقد زرت دبي ثلاث مرات."
+    },
+    {
+        "title":  "المضارع التام المستمر (Present Perfect Continuous)",
+        "level":  "B1",
+        "desc":  "يركّز على مدة استمرار الفعل الذي بدأ في الماضي وما زال مستمراً حتى الآن أو توقف للتو.",
+        "rule":  "have / has + been + Verb-ing",
+        "ex":  "She has been studying for two hours.",
+        "exAr":  "هي تدرس منذ ساعتين."
+    },
+    {
+        "title":  "الماضي التام (Past Perfect)",
+        "level":  "B1",
+        "desc":  "يُستخدم للتعبير عن فعل حدث وانتهى قبل فعل آخر في الماضي البسيط (الأقدم يأخذ had + V3).",
+        "rule":  "had + V3",
+        "ex":  "The train had left before we arrived.",
+        "exAr":  "كان القطار قد غادر قبل أن نصل."
+    },
+    {
+        "title":  "العادات في الماضي (Used to / Would)",
+        "level":  "B1",
+        "desc":  "نستخدم used to للحديث عن عادات أو حالات قديمة في الماضي لم تعد موجودة الآن. ونستخدم would مع الأفعال الحركية فقط في الماضي.",
+        "rule":  "used to + Base Verb | didn\u0027t use to + Base Verb",
+        "ex":  "I used to play football every evening.",
+        "exAr":  "اعتدت أن ألعب كرة القدم كل مساء."
+    },
+    {
+        "title":  "المصدر واسم المصدر (Gerunds \u0026 Infinitives)",
+        "level":  "B1",
+        "desc":  "بعض الأفعال يتبعها Verb-ing (مثل enjoy, finish, avoid)، وأفعال أخرى يتبعها to + Verb (مثل want, decide, promise).",
+        "rule":  "enjoy + V-ing | want + to + Base Verb",
+        "ex":  "I enjoy reading, and I want to write a book.",
+        "exAr":  "أستمتع بالقراءة، وأريد أن أكتب كتاباً."
+    },
+    {
+        "title":  "الأفعال المركبة (Phrasal Verbs)",
+        "level":  "B1",
+        "desc":  "فعل + حرف جر أو ظرف يعطي معنى جديداً مختلفاً عن معنى الفعل الأصلي، مثل: give up (يستسلم)، wake up (يستيقظ)، look for (يبحث عن).",
+        "rule":  "Verb + Preposition / Adverb",
+        "ex":  "Never give up on your dreams.",
+        "exAr":  "لا تستسلم لأحلامك أبداً."
+    },
+    {
+        "title":  "المساواة وعدم المساواة (as ... as)",
+        "level":  "B1",
+        "desc":  "نستخدم as + صفة + as لإظهار التساوي بين شيئين، و not as + صفة + as لإظهار عدم التساوي.",
+        "rule":  "as + Adjective + as | not as + Adjective + as",
+        "ex":  "Today is not as cold as yesterday.",
+        "exAr":  "اليوم ليس بارداً بقدر أمس."
+    },
+    {
+        "title":  "الفرق بين too و enough",
+        "level":  "B1",
+        "desc":  "too تأتي قبل الصفة وتعني (أكثر من اللازم بسلبية)، بينما enough تأتي بعد الصفة وتعني (كافٍ).",
+        "rule":  "too + Adjective | Adjective + enough",
+        "ex":  "The coffee is too hot, and it isn\u0027t sweet enough.",
+        "exAr":  "القهوة ساخنة أكثر من اللازم، وليست حلوة بما يكفي."
+    },
+    {
+        "title":  "الصفات المنتهية بـ -ed و -ing",
+        "level":  "B1",
+        "desc":  "الصفة المنتهية بـ ed تصف شعور الشخص نفسه (متعب/مهتم)، بينما ing تصف الشيء أو الشخص المسبّب للشعور (مُتعِب/مثير للاهتمام).",
+        "rule":  "-ed = الشعور | -ing = المسبّب للشعور",
+        "ex":  "The lesson is interesting, so I am interested.",
+        "exAr":  "الدرس مثير للاهتمام، لذلك أنا مهتم."
+    },
+    {
+        "title":  "الأسئلة المذيلة (Question Tags)",
+        "level":  "B1",
+        "desc":  "سؤال قصير يُضاف في نهاية الجملة للتأكيد؛ إذا كانت الجملة مثبتة يكون الذيل منفياً، والعكس صحيح.",
+        "rule":  "مثبتة → ذيل منفي | منفية → ذيل مثبت",
+        "ex":  "You speak English, don\u0027t you?",
+        "exAr":  "أنت تتحدث الإنجليزية، أليس كذلك؟"
+    },
+    {
+        "title":  "جمل الوصل (Relative Clauses)",
+        "level":  "B1",
+        "desc":  "نربط بين جملتين باستخدام ضمائر الوصل: who للعاقل، which/that للأشياء، where للمكان، when للزمان، whose للملكية.",
+        "rule":  "who • which • that • where • when • whose",
+        "ex":  "This is the teacher who helped me.",
+        "exAr":  "هذا هو المعلم الذي ساعدني."
+    },
+    {
+        "title":  "المبني للمعلوم والمجهول (Passive Voice)",
+        "level":  "B1",
+        "desc":  "نستخدم المبني للمجهول عندما يكون الحدث أهم من الفاعل أو عندما يكون الفاعل غير معروف. يتكون من be + V3.",
+        "rule":  "am/is/are أو was/were + V3",
+        "ex":  "This website was built for beginners.",
+        "exAr":  "بُني هذا الموقع للمبتدئين."
+    },
+    {
+        "title":  "الشرطية الثانية (Second Conditional)",
+        "level":  "B1",
+        "desc":  "تُستخدم للمواقف الخيالية أو غير المحتملة في الحاضر أو المستقبل.",
+        "rule":  "If + Past Simple, would + Base Verb",
+        "ex":  "If I had more time, I would learn French.",
+        "exAr":  "لو كان لدي وقت أكثر، لتعلمت الفرنسية."
+    },
+    {
+        "title":  "الكلام غير المباشر (Reported Speech)",
+        "level":  "B1",
+        "desc":  "لنقل كلام شخص آخر، نحذف علامات التنصيص ونرجع الزمن خطوة للماضي غالباً (المضارع يصبح ماضياً، و will تصبح would).",
+        "rule":  "said (that) + Shift tense back",
+        "ex":  "He said that he was tired.",
+        "exAr":  "قال إنه كان متعباً."
+    },
+    {
+        "title":  "أدوات التعجب (Interjections)",
+        "level":  "B1",
+        "desc":  "كلمات قصيرة تعبّر عن شعور مفاجئ مثل الفرح أو الدهشة أو الأسف: Wow!، Oh!، Oops!، Ouch!.",
+        "rule":  "Wow! • Oh! • Oops! • Hooray!",
+        "ex":  "Wow! That was an amazing lesson.",
+        "exAr":  "واو! كان ذلك درساً مذهلاً."
+    },
+    {
+        "title":  "جمل التعجب (Exclamatory Sentences)",
+        "level":  "B1",
+        "desc":  "نستخدم What مع الاسم الموصوف، و How مع الصفة وحدها لإظهار التعجب أو الإعجاب وتنتهي بعلامة تعجب (!).",
+        "rule":  "What (a/an) + Adj + Noun! | How + Adj!",
+        "ex":  "What a great idea! How easy it is!",
+        "exAr":  "يا لها من فكرة رائعة! كم هي سهلة!"
     }
 ]
