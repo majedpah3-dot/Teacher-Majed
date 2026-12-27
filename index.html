@@ -1,348 +1,216 @@
 ﻿<!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="blush-peach">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teacher-Majed | منصة المعلم ماجد لتعليم اللغات</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>منصة المعلم ماجد | تعلّم اللغة الإنجليزية</title>
+  <style>
+    :root {
+      --bg: #fff6f3;
+      --card: #ffffff;
+      --text: #2b2d42;
+      --muted: #5c6370;
+      --primary: #e07a5f;
+      --primary-dark: #c45b40;
+      --border: #f2d5cc;
+      --soft: #fdece6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; padding-bottom: 80px; }
+
+    header {
+      background: var(--soft);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 16px 34px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 900px; margin: auto; }
+    .badge {
+      display: inline-block;
+      background: var(--card);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    header h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .stats {
+      max-width: 960px;
+      margin: -22px auto 26px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+    .stat-num { font-size: 24px; font-weight: 900; color: var(--primary-dark); }
+    .stat-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    main { max-width: 1060px; margin: auto; padding: 0 16px; }
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .nav-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      transition: transform .18s, border-color .18s, box-shadow .18s;
+    }
+    .nav-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    .nav-card h2 { font-size: 19px; font-weight: 800; color: var(--text); }
+    .nav-card p { font-size: 14.5px; color: var(--muted); flex: 1; }
+    .card-cta {
+      align-self: flex-start;
+      margin-top: 6px;
+      background: var(--primary);
+      color: #fff;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .nav-card:hover .card-cta { background: var(--primary-dark); }
+
+    .tip-box {
+      margin-top: 26px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .tip-box h3 { font-size: 17px; margin-bottom: 6px; color: var(--text); }
+    .tip-box p { font-size: 14.5px; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="logo">🎧</span>
-      <div>
-        <h1>Teacher-Majed</h1>
-        <p>منصة المعلم ماجد لتعليم اللغات بالصوت والصورة</p>
-      </div>
-    </div>
-
-    <div class="controls">
-      <select id="theme-select" class="theme-select" aria-label="اختيار تصميم الموقع">
-        <optgroup label="تصاميم 1s">
-          <option value="blush-peach" selected>🌸 وردي خوخي وكريمي (الأساسي)</option>
-          <option value="soft-lavender">💜 لافندر ناعم وزجاجي</option>
-          <option value="sage-rose">🌿 أخضر مريمي ووردي باهت</option>
-        </optgroup>
-        <optgroup label="تصاميم 2">
-          <option value="navy-slate">🔷 كحلي رسمي ورمادي بارد</option>
-          <option value="olive-forest">🌲 أخضر زيتي وفحمي هادئ</option>
-          <option value="warm-sand">🏜️ رملي دافئ ونحاسي</option>
-        </optgroup>
-      </select>
-
-      <div class="dialect-switch" role="group" aria-label="اختيار اللهجة">
-        <button id="btn-us" class="dialect-btn active" data-dialect="en-US">🇺🇸 US</button>
-        <button id="btn-gb" class="dialect-btn" data-dialect="en-GB">🇬🇧 UK</button>
-      </div>
-
-      <select id="speed-select" aria-label="سرعة الصوت">
-        <option value="0.75">0.75x بطيء</option>
-        <option value="1" selected>1x عادي</option>
-        <option value="1.25">1.25x سريع</option>
-      </select>
-
-      <select id="voice-select" aria-label="اختيار الصوت" style="max-width:190px;">
-        <option value="auto">🎙️ صوت تلقائي</option>
-      </select>
+  <header>
+    <div class="hero-inner">
+      <span class="badge">Teacher-Majed • منصة تعليمية تفاعلية</span>
+      <h1>مرحباً بك في منصة المعلم ماجد</h1>
+      <p>تعلّم اللغة الإنجليزية من الصفر حتى الإتقان عبر الكلمات المترجمة، والقواعد المصنّفة من A1 إلى C2، ودليل النطق الصوتي، والاختبارات السريعة.</p>
     </div>
   </header>
-<div style="text-align:center;margin:12px 0;"><a href="quiz.html" style="display:inline-block;padding:10px 22px;border-radius:999px;background:var(--primary,#e07a5f);color:#fff;text-decoration:none;font-weight:700;">🎯 الاختبارات التفاعلية</a></div>
 
-<div style="text-align:center;margin:12px 0;"><a href="grammar.html" style="display:inline-block;padding:10px 22px;border-radius:999px;background:var(--primary,#e07a5f);color:#fff;text-decoration:none;font-weight:700;">📘 قواعد اللغة الإنجليزية (A1 - C2)</a></div>
+  <section class="stats" aria-label="إحصائيات المنصة">
+    <div class="stat-card">
+      <div class="stat-num">1,000</div>
+      <div class="stat-label">كلمة صافية مع النطق والأمثلة</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">77</div>
+      <div class="stat-label">قاعدة مشروحة (A1 – C2)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">Phonics</div>
+      <div class="stat-label">دليل شامل لنطق الحروف</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">5 ثيمات</div>
+      <div class="stat-label">وردي خوخي + وضع ليلي</div>
+    </div>
+  </section>
 
-<div style="text-align:center;margin:12px 0;"><a href="words.html" style="display:inline-block;padding:10px 22px;border-radius:999px;background:var(--primary,#e07a5f);color:#fff;text-decoration:none;font-weight:700;">📚 بنك الكلمات التفاعلي (1000 كلمة)</a></div>
+  <main>
+    <h2 class="section-title">أقسام المنصة الرئيسية</h2>
+    <div class="grid">
+      <a class="nav-card" href="words.html">
+        <div class="icon-box">📚</div>
+        <h2>بنك الكلمات (1,000 كلمة)</h2>
+        <p>تصفّح 1,000 كلمة إنجليزية صافية مع المعنى العربي، والنطق التقريبي، والمثال المترجم، والبحث وتصفية المستويات.</p>
+        <span class="card-cta">افتح بنك الكلمات ←</span>
+      </a>
 
-<div style="text-align:center;margin:16px 0;"><a href="pronunciation-rules.html" style="display:inline-block;padding:10px 20px;border-radius:999px;background:var(--primary,#e07a5f);color:#fff;text-decoration:none;font-weight:700;">🔤 فتح قواعد نطق الحروف (Phonics)</a></div>
+      <a class="nav-card" href="grammar.html">
+        <div class="icon-box">📘</div>
+        <h2>قواعد اللغة (A1 – C2)</h2>
+        <p>77 بطاقة قواعد مرتبة حسب الإطار الأوروبي CEFR مع أزرار فلترة فورية للمستويات ونطق صوتي للأمثلة.</p>
+        <span class="card-cta">افتح القواعد ←</span>
+      </a>
 
+      <a class="nav-card" href="pronunciation-rules.html">
+        <div class="icon-box">🔤</div>
+        <h2>قواعد نطق الحروف (Phonics)</h2>
+        <p>بطاقات تفاعلية تشرح الحروف المتغيرة والمركبة والصامتة وحروف العلة مع الاستماع لكل مثال بصوت واضح.</p>
+        <span class="card-cta">افتح دليل النطق ←</span>
+      </a>
 
-  <main class="container">
-    <section class="unit-banner">
-      <span class="badge" id="active-level-badge">المستوى A1 • الوحدة 1</span>
-      <h2 id="unit-title">التحيات والحياة اليومية (Greetings & Daily Basics)</h2>
-      <div class="progress-wrap" aria-label="تقدم التعلم">
-        <div class="progress-meta">
-          <span>📊 تقدمك في المنصة:</span>
-          <strong id="global-progress-text">0%</strong>
-        </div>
-        <div class="progress-track">
-          <div id="global-progress-bar" class="progress-fill" style="width:0%"></div>
-        </div>
-      </div>
-    </section>
+      <a class="nav-card" href="quiz.html">
+        <div class="icon-box">🎯</div>
+        <h2>الاختبارات التفاعلية</h2>
+        <p>اختبر نفسك في جولات من 10 أسئلة عشوائية على الكلمات أو القواعد أو النطق مع تصحيح فوري ونقاط.</p>
+        <span class="card-cta">ابدأ الاختبار ←</span>
+      </a>
+    </div>
 
-    <nav class="tabs">
-      <button class="tab active" data-tab="levels">🎓 المستويات</button>
-      <button class="tab" data-tab="alphabet">🔤 الحروف ونطقها</button>
-      <button class="tab" data-tab="vocab">📖 القاموس المرئي</button>
-      <button class="tab" data-tab="grammar">📘 القواعد</button>
-      <button class="tab" data-tab="verbs">⚡ الأفعال</button>
-      <button class="tab" data-tab="irregular">🔀 الكلمات الشاذة</button>
-      <button class="tab" data-tab="convwords">💬 كلمات المحادثة</button>
-      <button class="tab" data-tab="wordbank">📓 جدول حفظ الكلمات</button>
-      <button class="tab" data-tab="listening">🎧 مختبر الاستماع</button>
-      <button class="tab" data-tab="speaking">🎤 مختبر النطق</button>
-      <button class="tab" data-tab="flashcards">🃏 بطاقات المراجعة</button>
-      <button class="tab" data-tab="quiz">📝 اختبار الوحدة</button>
-    </nav>
+    <div class="tip-box">
+      <h3>💡 كيف تستفيد بأفضل شكل من المنصة؟</h3>
+      <p>ابدأ يومياً بـ 10 دقائق في <strong>قواعد نطق الحروف</strong>، ثم احفظ 15 كلمة من <strong>بنك الكلمات</strong> واستمع لنطقها، وراجع قاعدة واحدة من مستوى <strong>A1</strong> قبل أن تختبر نفسك في قسم <strong>الاختبارات التفاعلية</strong>. يمكنك تغيير المظهر إلى <strong>الوضع الليلي</strong> أو أي ثيم آخر من القائمة المنسدلة أسفل يسار الشاشة.</p>
+    </div>
 
-    <!-- 1. المستويات -->
-    <section id="tab-levels" class="tab-panel active">
-      <div class="section-intro">
-        <h3>اختر مستواك للبدء في رحلة التعلم</h3>
-        <p>المنهج متدرج وفق الإطار الأوروبي المشترك (CEFR) من الصفر حتى الإتقان التام.</p>
-      </div>
-      <div id="levels-grid" class="grid"></div>
-      <div id="level-roadmap-view" class="hidden" style="margin-top:16px;">
-        <div class="card" style="margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-          <div>
-            <span class="badge">المستوى A1 • خطة التعلم</span>
-            <h3 style="margin-top:6px;">مسار المستوى A1 التفاعلي (5 خطوات)</h3>
-            <p style="font-size:15px;color:var(--muted);">اتبع الخطوات بالترتيب أو اختر أي قسم تريده مباشرةً.</p>
-          </div>
-          <button class="btn btn-outline" onclick="closeLevelRoadmap()">← العودة لكل المستويات</button>
-        </div>
-        <div id="roadmap-steps" class="grid"></div>
-      </div>
-    </section>
-
-    <!-- 2. الحروف ونطقها -->
-    <section id="tab-alphabet" class="tab-panel">
-      <div class="section-intro">
-        <h3>الحروف الإنجليزية الـ 26 ونطقها الصوتي</h3>
-        <p>اضغط على أي حرف أو زر «استمع» لسماع نطقه باللهجة الأمريكية أو البريطانية.</p>
-      </div>
-      <div id="alphabet-grid" class="alphabet-grid"></div>
-      <div class="section-intro" style="margin-top:26px;">
-        <h3>📌 قواعد نطق الحروف (اضغط على أي قاعدة للشرح والأمثلة)</h3>
-      </div>
-      <div id="pron-rules-grid" class="grid"></div>
-    </section>
-
-    <!-- 3. القاموس المرئي -->
-    <section id="tab-vocab" class="tab-panel">
-      <div id="vocab-grid" class="grid"></div>
-    </section>
-
-    <!-- 4. القواعد -->
-    <section id="tab-grammar" class="tab-panel">
-      <div class="section-intro">
-        <h3>أساسيات قواعد اللغة الإنجليزية</h3>
-        <p>شرح مبسط مع أمثلة صوتية تفاعلية.</p>
-      </div>
-      <div id="grammar-grid" class="grid"></div>
-    </section>
-
-    <!-- 5. الأفعال -->
-    <section id="tab-verbs" class="tab-panel">
-      <div class="section-intro">
-        <h3>أهم الأفعال الإنجليزية الشائعة</h3>
-        <p>اضغط على زر الصوت بجانب أي فعل لسماع نطقه في المضارع والماضي والتصريف الثالث.</p>
-      </div>
-      <div class="card table-wrap">
-        <table class="verbs-table">
-          <thead>
-            <tr>
-              <th>الفعل (المضارع)</th>
-              <th>الماضي (Past)</th>
-              <th>التصريف الثالث (P.P.)</th>
-              <th>المعنى</th>
-              <th>استماع</th>
-            </tr>
-          </thead>
-          <tbody id="verbs-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 6. مختبر الاستماع -->
-    <section id="tab-listening" class="tab-panel">
-      <div class="card lab-card">
-        <h3>🎧 استمع للمحادثة ثم أجب عن الأسئلة</h3>
-        <div class="btn-row">
-          <button id="play-dialogue" class="btn btn-primary">▶ تشغيل المحادثة</button>
-          <button id="stop-audio" class="btn btn-secondary">⏹ إيقاف</button>
-          <button id="toggle-transcript" class="btn btn-outline">👁 إظهار / إخفاء النص</button>
-        </div>
-        <div id="transcript" class="transcript hidden" dir="ltr"></div>
-        <div id="quiz-container" class="quiz"></div>
-      </div>
-    </section>
-
-    <!-- 7. مختبر النطق -->
-    <section id="tab-speaking" class="tab-panel">
-      <div class="card lab-card center">
-        <p class="hint">لأفضل دقة في اختبار النطق، استخدم متصفح Chrome أو Edge.</p>
-        <div id="speaking-phrase" class="big-phrase" dir="ltr">Good morning</div>
-        <div class="btn-row">
-          <button id="listen-target" class="btn btn-secondary">🔊 استمع للنطق الصحيح</button>
-          <button id="start-mic" class="btn btn-primary">🎤 اضغط وانطق</button>
-        </div>
-        <div id="speaking-result" class="result-box">اضغط على زر الميكروفون ثم انطق العبارة أعلاه.</div>
-        <div class="btn-row">
-          <button id="prev-phrase" class="btn btn-outline">← السابقة</button>
-          <button id="next-phrase" class="btn btn-outline">التالية →</button>
-        </div>
-      </div>
-    </section>
-      <!-- 8. الكلمات الشاذة -->
-    <section id="tab-irregular" class="tab-panel">
-      <div class="section-intro">
-        <h3>الكلمات الشاذة في اللغة الإنجليزية</h3>
-        <p>تشمل الجمع الشاذ، المقارنة والتفضيل الشاذة، وأهم الأفعال الشاذة مع النطق الصوتي.</p>
-      </div>
-      <div class="card table-wrap" style="margin-bottom:18px;">
-        <h4 style="margin-bottom:10px;color:var(--primary-dark);">1. الجمع الشاذ (Irregular Plurals)</h4>
-        <table class="verbs-table">
-          <thead><tr><th>المفرد</th><th>الجمع الشاذ</th><th>المعنى</th><th>استماع</th></tr></thead>
-          <tbody id="irregular-plurals-tbody"></tbody>
-        </table>
-      </div>
-      <div class="card table-wrap" style="margin-bottom:18px;">
-        <h4 style="margin-bottom:10px;color:var(--primary-dark);">2. المقارنة والتفضيل الشاذة</h4>
-        <table class="verbs-table">
-          <thead><tr><th>الصفة</th><th>المقارنة</th><th>التفضيل</th><th>المعنى</th><th>استماع</th></tr></thead>
-          <tbody id="irregular-comp-tbody"></tbody>
-        </table>
-      </div>
-      <div class="card table-wrap">
-        <h4 style="margin-bottom:10px;color:var(--primary-dark);">3. الأفعال الشاذة (Irregular Verbs)</h4>
-        <table class="verbs-table">
-          <thead><tr><th>المضارع</th><th>الماضي</th><th>التصريف الثالث</th><th>المعنى</th><th>استماع</th></tr></thead>
-          <tbody id="irregular-verbs-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 9. جدول حفظ الكلمات -->
-    <section id="tab-wordbank" class="tab-panel">
-      <div class="section-intro">
-        <h3>جدول حفظ كلماتي الإنجليزية</h3>
-        <p>أضف أي كلمة جديدة تتعلمها، استمع لنطقها، وحدد الكلمات التي حفظتها (تُحفظ تلقائياً في متصفحك).</p>
-      </div>
-      <div class="card" style="margin-bottom:18px;">
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <input id="wb-word" type="text" placeholder="الكلمة بالإنجليزية (مثال: Success)" dir="ltr" style="flex:1;min-width:170px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:15px;" />
-          <input id="wb-meaning" type="text" placeholder="المعنى بالعربية" style="flex:1;min-width:150px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:15px;" />
-          <input id="wb-category" type="text" placeholder="التصنيف (حياة، عمل، سفر...)" style="flex:1;min-width:150px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:15px;" />
-          <button id="wb-add" class="btn btn-primary">➕ إضافة كلمة</button>
-        </div>
-        <div style="margin-top:12px;font-size:15px;color:var(--muted);">
-          إجمالي الكلمات: <strong id="wb-total">0</strong> | تم حفظها: <strong id="wb-done" style="color:#0510009;">0</strong>
-        </div>
-      </div>
-      <div class="card table-wrap">
-        <table class="verbs-table">
-          <thead>
-            <tr>
-              <th>تم الحفظ</th>
-              <th>الكلمة</th>
-              <th>المعنى</th>
-              <th>التصنيف</th>
-              <th>استماع</th>
-              <th>حذف</th>
-            </tr>
-          </thead>
-          <tbody id="wb-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-      <!-- 10. بنك كلمات المحادثة -->
-    <section id="tab-convwords" class="tab-panel">
-      <div class="section-intro">
-        <h3>بنك كلمات المحادثة اليومية (مرتبة ومدققة مع الصوت)</h3>
-        <p>ابحث عن أي كلمة أو صفِّها حسب التصنيف، واستمع لنطقها الصحيح باللهجتين الأمريكية والبريطانية.</p>
-      </div>
-      <div class="card" style="margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <input id="cw-search" type="text" placeholder="ابحث بالعربية أو الإنجليزية..." style="flex:2;min-width:200px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:15px;" />
-        <select id="cw-cat" style="flex:1;min-width:160px;">
-          <option value="all">جميع التصنيفات</option>
-        </select>
-        <span style="font-size:15px;color:var(--muted);">العدد: <strong id="cw-count">0</strong></span>
-      </div>
-      <div class="card table-wrap">
-        <table class="verbs-table">
-          <thead>
-            <tr>
-              <th>الكلمة</th>
-              <th>الترجمة</th>
-              <th>النطق</th>
-              <th>التصنيف</th>
-              <th>مثال مسموع</th>
-              <th>استماع</th>
-            </tr>
-          </thead>
-          <tbody id="cw-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-      <!-- 11. بطاقات المراجعة السريعة (Flashcards) -->
-    <section id="tab-flashcards" class="tab-panel">
-      <div class="section-intro">
-        <h3>بطاقات المراجعة السريعة (Flashcards)</h3>
-        <p>اضغط على البطاقة لتقليبها بين الكلمة الإنجليزية والمعنى والمثال الصوتي.</p>
-      </div>
-      <div class="flashcard-stage">
-        <div id="flashcard" class="flashcard card" onclick="flipFlashcard()">
-          <div id="fc-face-label" class="badge">الوجه الأمامي (اضغط للتقليب)</div>
-          <div id="fc-main" class="fc-main" dir="ltr">Hello</div>
-          <div id="fc-sub" class="fc-sub">اضغط على البطاقة لإظهار الترجمة والمثال</div>
-        </div>
-        <div class="btn-row" style="margin-top:16px;">
-          <button class="btn btn-outline" onclick="prevFlashcard()">← السابقة</button>
-          <button class="btn btn-primary" onclick="speakCurrentFlashcard()">🔊 استمع</button>
-          <button class="btn btn-secondary" onclick="saveCurrentFlashcard()">+ أضف لكلماتي</button>
-          <button class="btn btn-outline" onclick="nextFlashcard()">التالية →</button>
-        </div>
-        <p id="fc-counter" style="text-align:center;color:var(--muted);margin-top:10px;font-size:15px;">1 / 1</p>
-      </div>
-    </section>
-
-    <!-- 12. اختبار نهاية الوحدة -->
-    <section id="tab-quiz" class="tab-panel">
-      <div class="section-intro">
-        <h3>اختبار شامل للوحدة الأولى (10 أسئلة)</h3>
-        <p>اختبر مستواك في المفردات والقواعد والمحادثة، واحصل على نتيجتك فوراً.</p>
-      </div>
-      <div class="card">
-        <div id="unit-quiz-score" class="result-box" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-          <span>أفضل نتيجة لك: <strong id="best-quiz-score">لم يُختبر بعد</strong></span>
-          <button class="btn btn-outline" style="padding:6px 14px;font-size:14px;" onclick="renderUnitQuiz()">🔄 إعادة الاختبار</button>
-        </div>
-        <div id="unit-quiz-list" class="quiz"></div>
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="gradeUnitQuiz()">✅ تصحيح الاختبار وإظهار النتيجة</button>
-        </div>
-      </div>
-    </section>
+    <footer>
+      جميع الحقوق محفوظة © المعلم ماجد — Teacher-Majed
+    </footer>
   </main>
 
-  <footer class="footer">
-    جميع الحقوق محفوظة © 2026 | تصميم وإعداد: <strong>المعلم ماجد (Teacher-Majed)</strong>
-  </footer>
-
-    <!-- نافذة شرح القاعدة بالتفصيل -->
-  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-backdrop" onclick="closeDetailModal()"></div>
-    <div class="modal-box card">
-      <div class="modal-header">
-        <h3 id="modal-title">عنوان القاعدة</h3>
-        <button class="btn btn-outline" style="padding:4px 12px;" onclick="closeDetailModal()">✕ إغلاق</button>
-      </div>
-      <div id="modal-body"></div>
-    </div>
-  </div>
-  <script src="app.js"></script>
-<script src="assets/theme.js"></script>
+  <script src="assets/theme.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
