@@ -18,7 +18,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
     body { background: var(--bg); color: var(--navy); line-height: 1.7; padding-bottom: 48px; }
     header {
-      background: linear-gradient(135deg, #fdece6 0%, #fff6f3 100%);
+      background: var(--soft);
       border-bottom: 1px solid var(--border);
       padding: 20px 16px;
       position: sticky;
@@ -98,7 +98,7 @@
     .card h2 { font-size: 19px; color: var(--navy); }
     .card p { font-size: 15px; color: var(--muted); }
     .rule-box {
-      background: #fff9f7;
+      background: var(--soft);
       border-right: 4px solid var(--primary);
       padding: 8px 12px;
       border-radius: 8px;
@@ -206,7 +206,7 @@
           <p>${r.desc}</p>
           <div class="rule-box">${r.formula}</div>
           <div class="examples">
-            ${r.examples.map(ex => `<button class="ex-btn" onclick="speak('${ex}')">🔊 ${ex}</button>`).join("")}
+            ${r.examples.map(ex => `<button class="ex-btn" onclick="window.tmSpeak('${ex}')">🔊 ${ex}</button>`).join("")}
           </div>
         </article>
       `).join("");
@@ -215,5 +215,7 @@
     renderFilters();
     renderCards();
   </script>
+<script src="assets/theme.js"></script>
 </body>
 </html>
+
